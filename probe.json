@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-11-29T14:54:30Z",
+  "standingsDateTimeUtc": "2026-11-29T20:54:00Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -317,7 +317,7 @@
     "conferenceName": "Eastern",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "divisionAbbrev": "M",
     "divisionHomeSequence": "2",
     "divisionL10Sequence": "1",
@@ -409,7 +409,7 @@
     "conferenceName": "Western",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "divisionAbbrev": "C",
     "divisionHomeSequence": "6",
     "divisionL10Sequence": "4",
@@ -500,7 +500,7 @@
     "conferenceName": "Western",
     "conferenceRoadSequence": "2",
     "conferenceSequence": "2",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "divisionAbbrev": "P",
     "divisionHomeSequence": "2",
     "divisionL10Sequence": "2",
@@ -841,8 +841,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4",
-    "team_id": "0"
+    "league_id": "4"
    },
    "Statviewtype": [
     {
@@ -1820,45 +1819,6 @@
    "10 Tue L 5 - 6 Harvard (nc) 7:00 ET Box Metrics"
   ],
   "parsed": 38
- },
- "chn.box": {
-  "url": "https://www.collegehockeynews.com/box/final/20261128/den/bu_/",
-  "skater_rows": 38,
-  "rows": [
-   [
-    "Tynan Lawrence",
-    "0",
-    "1",
-    "1",
-    "2",
-    "3",
-    "16:40",
-    "0",
-    "9-2"
-   ],
-   [
-    "Ryder Ritchie",
-    "1",
-    "0",
-    "1",
-    "2",
-    "5",
-    "20:08",
-    "0",
-    ""
-   ],
-   [
-    "Nick Roukounakis",
-    "0",
-    "1",
-    "1",
-    "2",
-    "1",
-    "16:03",
-    "4",
-    ""
-   ]
-  ]
  },
  "ahl.gamelog": {
   "SiteKit": {
