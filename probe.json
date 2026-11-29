@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-11-29T03:59:45Z",
+  "standingsDateTimeUtc": "2026-11-29T05:10:00Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -405,14 +405,14 @@
    {
     "conferenceAbbrev": "W",
     "conferenceHomeSequence": "8",
-    "conferenceL10Sequence": "3",
+    "conferenceL10Sequence": "4",
     "conferenceName": "Western",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
     "date": "2026-11-28",
     "divisionAbbrev": "C",
     "divisionHomeSequence": "6",
-    "divisionL10Sequence": "3",
+    "divisionL10Sequence": "4",
     "divisionName": "Central",
     "divisionRoadSequence": "1",
     "divisionSequence": "1",
@@ -446,7 +446,7 @@
     "l10Ties": "0",
     "l10Wins": "6",
     "leagueHomeSequence": "15",
-    "leagueL10Sequence": "4",
+    "leagueL10Sequence": "5",
     "leagueRoadSequence": "1",
     "leagueSequence": "2",
     "losses": "4",
@@ -537,7 +537,7 @@
     "l10Ties": "0",
     "l10Wins": "7",
     "leagueHomeSequence": "1",
-    "leagueL10Sequence": "6",
+    "leagueL10Sequence": "7",
     "leagueRoadSequence": "17",
     "leagueSequence": "3",
     "losses": "8",
@@ -841,8 +841,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4",
-    "team_id": "0"
+    "league_id": "4"
    },
    "Statviewtype": [
     {
@@ -968,7 +967,7 @@
      "percentage_full": "0.63636",
      "clinched_playoff_spot": "0",
      "clinched_group_title": "0",
-     "overall_rank": "5",
+     "overall_rank": "6",
      "shootout_games_played": "1",
      "games_played": "22",
      "shootout_pct": "1.000",
@@ -1216,7 +1215,7 @@
      "htv_game_id": "",
      "client_code": "whl",
      "scheduled_time": "6:05 pm PCT",
-     "broadcasters": [],
+     "broadcasters": {},
      "mobile_calendar": "https://lscluster.hockeytech.com/components/calendar/ical_ad"
     },
     {
