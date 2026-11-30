@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-11-30T01:20:00Z",
+  "standingsDateTimeUtc": "2026-11-30T03:05:30Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -895,7 +895,7 @@
      "percentage_full": "0.70455",
      "clinched_playoff_spot": "0",
      "clinched_group_title": "0",
-     "overall_rank": "3",
+     "overall_rank": "4",
      "shootout_games_played": "0",
      "games_played": "22",
      "shootout_pct": "0.000",
@@ -1216,7 +1216,7 @@
      "htv_game_id": "",
      "client_code": "whl",
      "scheduled_time": "6:05 pm PCT",
-     "broadcasters": [],
+     "broadcasters": {},
      "mobile_calendar": "https://lscluster.hockeytech.com/components/calendar/ical_ad"
     },
     {
@@ -1316,8 +1316,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "26",
-    "team_id": "0"
+    "league_id": "26"
    },
    "Statviewtype": [
     {
