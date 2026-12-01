@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-01T06:24:30Z",
+  "standingsDateTimeUtc": "2026-12-01T09:45:15Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -2147,5 +2147,181 @@
     "powered_by_url": "http://hockeytech.com"
    }
   }
+ },
+ "wjc.schedule": {
+  "startDate": "2026-12-26T12:00:00-06:00",
+  "endDate": "2027-01-05T19:30:00-06:00",
+  "teams": [
+   {
+    "ID": "168",
+    "TeamName": "Finland",
+    "Wins": "0",
+    "OTLoses": "0",
+    "Loses": "0",
+    "TeamAbbrev": "FIN"
+   },
+   {
+    "ID": "325",
+    "TeamName": "Germany",
+    "Wins": "0",
+    "OTLoses": "0",
+    "Loses": "0",
+    "TeamAbbrev": "GER"
+   },
+   {
+    "ID": "176",
+    "TeamName": "Slovakia",
+    "Wins": "0",
+    "OTLoses": "0",
+    "Loses": "0",
+    "TeamAbbrev": "SVK"
+   },
+   "... 10 items"
+  ],
+  "dateGames": [
+   {
+    "date": "2026-12-26",
+    "games": [
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     "... 4 items"
+    ]
+   },
+   {
+    "date": "2026-12-27",
+    "games": [
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     "... 4 items"
+    ]
+   },
+   {
+    "date": "2026-12-28",
+    "games": [
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     "... 2 items"
+    ]
+   },
+   "... 9 items"
+  ],
+  "eventId": "7",
+  "subseasonId": "1144",
+  "tournamentId": "316",
+  "lang": "en-ca"
  }
 }
