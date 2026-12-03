@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-03T16:32:30Z",
+  "standingsDateTimeUtc": "2026-12-03T21:57:30Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -317,7 +317,7 @@
     "conferenceName": "Eastern",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "divisionAbbrev": "M",
     "divisionHomeSequence": "2",
     "divisionL10Sequence": "1",
@@ -409,7 +409,7 @@
     "conferenceName": "Western",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "divisionAbbrev": "C",
     "divisionHomeSequence": "8",
     "divisionL10Sequence": "3",
@@ -500,7 +500,7 @@
     "conferenceName": "Western",
     "conferenceRoadSequence": "2",
     "conferenceSequence": "2",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "divisionAbbrev": "P",
     "divisionHomeSequence": "2",
     "divisionL10Sequence": "3",
@@ -2137,7 +2137,7 @@
       "faceoffs_taken": "0",
       "faceoffs_won": "0"
      },
-     "... 25 items"
+     "... 26 items"
     ]
    },
    "Copyright": {
