@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-06T05:09:00Z",
+  "standingsDateTimeUtc": "2026-12-06T07:16:15Z",
   "standings": [
    {
     "conferenceAbbrev": "W",
@@ -538,7 +538,7 @@
     "l10Wins": "8",
     "leagueHomeSequence": "1",
     "leagueL10Sequence": "3",
-    "leagueRoadSequence": "11",
+    "leagueRoadSequence": "12",
     "leagueSequence": "3",
     "losses": "8",
     "otLosses": "0",
@@ -841,7 +841,8 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4"
+    "league_id": "4",
+    "team_id": "0"
    },
    "Statviewtype": [
     {
