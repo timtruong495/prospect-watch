@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-07T15:11:30Z",
+  "standingsDateTimeUtc": "2026-12-07T21:00:00Z",
   "standings": [
    {
     "conferenceAbbrev": "W",
@@ -317,7 +317,7 @@
     "conferenceName": "Western",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "divisionAbbrev": "C",
     "divisionHomeSequence": "6",
     "divisionL10Sequence": "3",
@@ -408,7 +408,7 @@
     "conferenceName": "Eastern",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "divisionAbbrev": "M",
     "divisionHomeSequence": "3",
     "divisionL10Sequence": "1",
@@ -500,7 +500,7 @@
     "conferenceName": "Western",
     "conferenceRoadSequence": "2",
     "conferenceSequence": "2",
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "divisionAbbrev": "P",
     "divisionHomeSequence": "2",
     "divisionL10Sequence": "4",
@@ -898,12 +898,12 @@
      "shootout_games_played": "0",
      "games_played": "24",
      "shootout_pct": "0.000",
-     "power_play_pct": "19.7",
+     "power_play_pct": "19.5",
      "shootout_pct_goals_for": "0",
      "shootout_pct_goals_against": "0",
      "penalty_kill_pct": "83.9",
      "pim_pg": "13.8",
-     "power_plays": "76",
+     "power_plays": "77",
      "win_percentage": "0.667",
      "times_short_handed": "81",
      "divisname": "Atlantic Division",
@@ -2146,5 +2146,181 @@
     "powered_by_url": "http://hockeytech.com"
    }
   }
+ },
+ "wjc.schedule": {
+  "startDate": "2026-12-26T12:00:00-06:00",
+  "endDate": "2027-01-05T19:30:00-06:00",
+  "teams": [
+   {
+    "ID": "168",
+    "TeamName": "Finland",
+    "Wins": "0",
+    "OTLoses": "0",
+    "Loses": "0",
+    "TeamAbbrev": "FIN"
+   },
+   {
+    "ID": "325",
+    "TeamName": "Germany",
+    "Wins": "0",
+    "OTLoses": "0",
+    "Loses": "0",
+    "TeamAbbrev": "GER"
+   },
+   {
+    "ID": "176",
+    "TeamName": "Slovakia",
+    "Wins": "0",
+    "OTLoses": "0",
+    "Loses": "0",
+    "TeamAbbrev": "SVK"
+   },
+   "... 10 items"
+  ],
+  "dateGames": [
+   {
+    "date": "2026-12-26",
+    "games": [
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     "... 4 items"
+    ]
+   },
+   {
+    "date": "2026-12-27",
+    "games": [
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     "... 4 items"
+    ]
+   },
+   {
+    "date": "2026-12-28",
+    "games": [
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     {
+      "GameOverview": "{...}",
+      "GameSummary": [],
+      "GameDetail": "None",
+      "Period1Away": "None",
+      "Period2Away": "None",
+      "Period3Away": "None",
+      "Period4Away": "None",
+      "Period5Away": "None",
+      "Period1Home": "None",
+      "Period2Home": "None",
+      "Period3Home": "None",
+      "Period4Home": "None",
+      "Period5Home": "None"
+     },
+     "... 2 items"
+    ]
+   },
+   "... 9 items"
+  ],
+  "eventId": "7",
+  "subseasonId": "1144",
+  "tournamentId": "316",
+  "lang": "en-ca"
  }
 }
