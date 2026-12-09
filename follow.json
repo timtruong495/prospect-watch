@@ -42,7 +42,8 @@
     "pick": null
    },
    "tags": [],
-   "ids": {}
+   "ids": {},
+   "wjc": "CAN"
   },
   {
    "key": "p2",
@@ -100,7 +101,8 @@
    "tags": [],
    "ids": {
     "collegehockeynews": 60977
-   }
+   },
+   "wjc": "CAN"
   },
   {
    "key": "p5irsd",
@@ -170,7 +172,8 @@
     "pick": 41
    },
    "tags": [],
-   "ids": {}
+   "ids": {},
+   "wjc": "NOR"
   },
   {
    "key": "pm5tv9",
@@ -206,7 +209,8 @@
    "tags": [
     "ex-Giants"
    ],
-   "ids": {}
+   "ids": {},
+   "wjc": "CAN"
   },
   {
    "key": "pvmbuxi",
@@ -247,7 +251,8 @@
    "tags": [
     "2027 draft"
    ],
-   "ids": {}
+   "ids": {},
+   "wjc": "CAN"
   }
  ]
 }
