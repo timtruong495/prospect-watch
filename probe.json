@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-10T05:00:00Z",
+  "standingsDateTimeUtc": "2026-12-10T20:47:15Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -317,7 +317,7 @@
     "conferenceName": "Eastern",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "divisionAbbrev": "M",
     "divisionHomeSequence": "2",
     "divisionL10Sequence": "2",
@@ -409,7 +409,7 @@
     "conferenceName": "Eastern",
     "conferenceRoadSequence": "6",
     "conferenceSequence": "2",
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "divisionAbbrev": "M",
     "divisionHomeSequence": "1",
     "divisionL10Sequence": "1",
@@ -500,7 +500,7 @@
     "conferenceName": "Western",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "divisionAbbrev": "C",
     "divisionHomeSequence": "7",
     "divisionL10Sequence": "5",
@@ -841,8 +841,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4",
-    "team_id": "0"
+    "league_id": "4"
    },
    "Statviewtype": [
     {
@@ -895,7 +894,7 @@
      "percentage_full": "0.68750",
      "clinched_playoff_spot": "0",
      "clinched_group_title": "0",
-     "overall_rank": "7",
+     "overall_rank": "8",
      "shootout_games_played": "3",
      "games_played": "24",
      "shootout_pct": "0.333",
@@ -968,7 +967,7 @@
      "percentage_full": "0.66667",
      "clinched_playoff_spot": "0",
      "clinched_group_title": "0",
-     "overall_rank": "8",
+     "overall_rank": "9",
      "shootout_games_played": "0",
      "games_played": "24",
      "shootout_pct": "0.000",
@@ -1444,7 +1443,7 @@
      "clinched_playoff_spot": "0",
      "clinched_group_title": "0",
      "clinched_conference": "0",
-     "overall_rank": "4",
+     "overall_rank": "5",
      "shootout_games_played": "4",
      "games_played": "30",
      "shootout_pct": "0.500",
