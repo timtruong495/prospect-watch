@@ -150,6 +150,9 @@ button.lgf[aria-pressed="true"]{background:var(--lc);border-color:var(--lc);colo
 .stand tr.mine th[scope=row]{color:var(--accent)}
 .sheet .bar h2{margin-right:auto}
 .foot ul{margin:6px 0 0;padding-left:18px}
+/* time zone picker */
+.tzpick{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:.82rem;margin-top:2px}
+.tzpick select{font-size:1rem;padding:6px 8px;background:var(--surface);max-width:100%}
 /* calendar subscription */
 .cal{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.88rem;color:var(--ink)}
 .cal summary{font-weight:600;color:var(--accent)}
@@ -176,6 +179,58 @@ function bcNow(){ const d = new Date(Date.now() - 7*3600e3); return {date: d.toI
 function fmtDay(iso){ const [y,m,d] = iso.split("-").map(Number); const dt = new Date(Date.UTC(y,m-1,d)); return DOW[dt.getUTCDay()] + ", " + MON[m-1] + " " + d; }
 function fmtTime(t){ if(!t) return "TBA"; let [h,m] = t.split(":").map(Number); const ap = h>=12 ? "PM":"AM"; h = h%12 || 12; return h + ":" + String(m).padStart(2,"0") + " " + ap; }
 function isDone(g, now){ if(g.d < now.date) return true; if(g.d > now.date || !g.t) return false; const [h,m] = g.t.split(":").map(Number); return now.mins > h*60+m+150; }
+
+/* Time zone picker. Times in data.json are Vancouver time (UTC-7 all year); the picker at the top of
+   each tab shows them in another zone instead. The choice is saved on this device only. */
+const ZONES = [
+  ["van", "Vancouver"],
+  ["America/Edmonton", "Mountain (Edmonton, Calgary)"],
+  ["America/Winnipeg", "Central (Winnipeg, Chicago)"],
+  ["America/Toronto", "Eastern (Toronto, New York)"],
+  ["America/Halifax", "Atlantic (Halifax)"],
+  ["America/St_Johns", "Newfoundland (St. John's)"],
+  ["local", "This device's time zone"],
+];
+function deviceZone(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){ return ""; } }
+function zoneChoice(){ return ZONES.some(([k]) => k === prefs.tz) ? prefs.tz : "van"; }
+/* The zone to show times in, or "" for Vancouver time (fixed UTC-7, also used for a device set to Vancouver) */
+function showZone(){
+  const c = zoneChoice(), tz = c === "local" ? deviceZone() : c === "van" ? "" : c;
+  return tz === "America/Vancouver" ? "" : tz;
+}
+const FMT = {};
+function partsIn(ms, tz){
+  const f = FMT[tz] || (FMT[tz] = new Intl.DateTimeFormat("en-CA", {timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}));
+  const p = {};
+  f.formatToParts(new Date(ms)).forEach(x => { p[x.type] = x.value; });
+  return {d: p.year + "-" + p.month + "-" + p.day, t: (p.hour === "24" ? "00" : p.hour) + ":" + p.minute};
+}
+/* A game's date and time in the chosen zone. Games with no start time keep their date. */
+function when(d, t){
+  const tz = showZone();
+  if(!tz || !d || !t) return {d, t};
+  try {
+    const [y, m, dd] = d.split("-").map(Number), [h, mi] = t.split(":").map(Number);
+    return partsIn(Date.UTC(y, m - 1, dd, h + 7, mi), tz);
+  } catch(e){ return {d, t}; }
+}
+function todayShown(){ const tz = showZone(); if(tz){ try { return partsIn(Date.now(), tz).d; } catch(e){} } return bcNow().date; }
+function whenTxt(g){ const w = when(g.d, g.t); return fmtDay(w.d) + " · " + fmtTime(w.t); }
+/* Games in the order and on the days they fall in the chosen zone */
+function byShownDay(games){
+  const at = new Map(games.map(g => [g, when(g.d, g.t)]));
+  const key = g => at.get(g).d + " " + (at.get(g).t || "99");
+  const sorted = games.slice().sort((a, b) => key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
+  return {at, sorted};
+}
+function tzHtml(){
+  const c = zoneChoice(), dev = deviceZone();
+  const opts = ZONES.map(([k, label]) => {
+    const city = k === "local" && dev.includes("/") ? " (" + dev.split("/").pop().replace(/_/g, " ") + ")" : "";
+    return `<option value="${k}"${k === c ? " selected" : ""}>${esc(label + city)}</option>`;
+  }).join("");
+  return `<label class="tzpick"><span>Time zone</span><select data-tz>${opts}</select></label>`;
+}
 
 let prefs = {sel: [], tsel: [], tags: {}, lgs: {}, wsel: [], wlist: null, range: "30"};
 try { const p = JSON.parse(localStorage.getItem("pw-prefs") || "null"); if(p) prefs = Object.assign(prefs, p); } catch(e){}
@@ -236,6 +291,8 @@ function draftTxt(d){
 function updatedTxt(){
   const ms = STATE.updatedAt ? Date.parse(STATE.updatedAt) : NaN;
   if(isNaN(ms)) return STATE.updated ? fmtDay(STATE.updated) : "unknown";
+  const tz = showZone();
+  if(tz){ try { const p = partsIn(ms, tz); return fmtDay(p.d) + ", " + fmtTime(p.t); } catch(e){} }
   const d = new Date(ms - 7*3600e3);
   return fmtDay(d.toISOString().slice(0,10)) + ", " + fmtTime(d.toISOString().slice(11,16));
 }
@@ -281,7 +338,7 @@ function teamCards(now){
     const rec = t.record || {};
     const recTxt = rec.w != null ? [rec.w, rec.l, rec.otl].filter(v => v != null).join("–") : "";
     const recLbl = rec.otl != null ? "W–L–OTL" : "W–L";
-    const nx = ng ? `<b>Next:</b> ${fmtDay(ng.d)} · ${fmtTime(ng.t)} ${ng.home===false?"@":"vs"} ${esc(ng.opp)}` : `<span style="color:var(--muted)">No upcoming games loaded</span>`;
+    const nx = ng ? `<b>Next:</b> ${whenTxt(ng)} ${ng.home===false?"@":"vs"} ${esc(ng.opp)}` : `<span style="color:var(--muted)">No upcoming games loaded</span>`;
     const lt = last ? `<span class="tm">Last: ${scoreHtml(last.score)} ${last.home===false?"@":"vs"} ${esc(last.opp)}</span>` : "";
     const players = STATE.players.filter(p => p.team === t.id).map(p => p.name);
     return `<div class="pcard${on ? " on" : ""}">
@@ -372,7 +429,7 @@ function renderWjc(now){
     const {t, cells} = wjcSeason(p);
     const ng = w.games.find(g => wjcIn(g, p) && !wjcDone(g, now));
     const opp = g => g.home.abbr === c.country ? "vs " + g.away.name : "@ " + g.home.name;
-    const nx = ng ? `<b>Next:</b> ${fmtDay(ng.d)} · ${fmtTime(ng.t)} ${esc(opp(ng))}` : `<span style="color:var(--muted)">No more games</span>`;
+    const nx = ng ? `<b>Next:</b> ${whenTxt(ng)} ${esc(opp(ng))}` : `<span style="color:var(--muted)">No more games</span>`;
     const miss = t.miss ? `<div class="form">Stat lines still to come for ${t.miss} game${t.miss === 1 ? "" : "s"}</div>` : "";
     const src = "Hockey Canada" + (t.news ? ` · ${t.news} game${t.news === 1 ? "" : "s"} from news reports` : "");
     return `<div class="pcard${on ? " on" : ""}">
@@ -390,8 +447,9 @@ function renderWjc(now){
     <table><thead><tr><th scope="col">Team</th><th scope="col">GP</th><th scope="col">W</th><th scope="col">OTW</th><th scope="col">OTL</th><th scope="col">L</th><th scope="col">PTS</th><th scope="col">GD</th></tr></thead>
     <tbody>${gr.teams.map(r => `<tr${mine.has(r.abbr) ? ' class="mine"' : ""}><th scope="row">${esc(r.name)}</th><td>${r.gp}</td><td>${r.w}</td><td>${r.otw}</td><td>${r.otl}</td><td>${r.l}</td><td><b>${r.pts}</b></td><td>${r.gf - r.ga > 0 ? "+" : ""}${r.gf - r.ga}</td></tr>`).join("")}</tbody></table></div>`).join("");
 
+  const day0 = todayShown(), shown = byShownDay(games), at = shown.at;
   const byDay = new Map();
-  games.forEach(g => { if(!byDay.has(g.d)) byDay.set(g.d, []); byDay.get(g.d).push(g); });
+  shown.sorted.forEach(g => { const d = at.get(g).d; if(!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(g); });
   const days = [...byDay.entries()].map(([d, gs]) => {
     const rows = gs.map(g => {
       const done = wjcDone(g, now);
@@ -400,16 +458,17 @@ function renderWjc(now){
       const round = g.round && !/^prelim/i.test(g.round) ? g.round + (/^(gold|bronze)$/i.test(g.round) ? " medal game" : "") : "";
       const meta = [round, g.city, ps.map(p => p.name).join(", ")].filter(Boolean).map(esc).join(" · ");
       return `<div class="game${done ? " done scored" : ""}${ps.length ? " mine" : ""}${open ? " open" : ""}" role="button" tabindex="0" aria-expanded="${open}" data-gid="${esc(gid)}">
-        <div class="time">${fmtTime(g.t)}</div>
+        <div class="time">${fmtTime(at.get(g).t)}</div>
         <div class="who"><div class="pl">${esc(g.away.name)} <span class="at">@</span> ${esc(g.home.name)}</div>
           ${meta ? `<div class="mu">${meta}</div>` : ""}</div>
         <div class="tag">${g.final ? wjcScore(g) : done ? "Final" : ""}</div>
         ${open ? wjcLine(g, done, act) : ""}</div>`;
     }).join("");
-    return `<section class="day"><div class="dayh${d===now.date?" today":""}"><span>${d===now.date?"Today · ":""}${fmtDay(d)}</span><span class="cnt">${gs.length} game${gs.length===1?"":"s"}</span></div>${rows}</section>`;
+    return `<section class="day"><div class="dayh${d===day0?" today":""}"><span>${d===day0?"Today · ":""}${fmtDay(d)}</span><span class="cnt">${gs.length} game${gs.length===1?"":"s"}</span></div>${rows}</section>`;
   }).join("");
 
-  const first = w.games.length ? fmtDay(w.games[0].d).replace(/^\w+, /, "") : "", last = w.games.length ? fmtDay(w.games[w.games.length-1].d).replace(/^\w+, /, "") : "";
+  const span = byShownDay(w.games), firstG = span.sorted[0], lastG = span.sorted[span.sorted.length - 1];
+  const first = firstG ? fmtDay(span.at.get(firstG).d).replace(/^\w+, /, "") : "", last = lastG ? fmtDay(span.at.get(lastG).d).replace(/^\w+, /, "") : "";
   const sub = all.length
     ? `${esc(w.title)}, ${first} to ${last}. ${all.length} of your players ${all.length === 1 ? "is" : "are"} playing. Tap a player to filter. Tap a game for their stats from it.`
     : `${esc(w.title)}, ${first} to ${last}. Your players appear here once they're named to a team (rosters come out in mid-December).`;
@@ -417,9 +476,10 @@ function renderWjc(now){
   $("#app").innerHTML = `
     <nav class="tabs four" aria-label="Pages">${navHtml()}</nav>
     <header class="head">
-      <span class="eyebrow">World Juniors · all times Vancouver</span>
+      <span class="eyebrow">World Juniors</span>
       <h1>World Juniors</h1>
       <p class="sub">${sub}</p>
+      ${tzHtml()}
     </header>
     ${age > 2 ? `<div class="stale" role="status">This data is ${Math.floor(age)} days old. The automatic update may have stopped.</div>` : ""}
     ${filt}
@@ -434,7 +494,7 @@ function renderWjc(now){
 
 function render(){
   if(!loaded){
-    $("#app").innerHTML = `<header class="head"><span class="eyebrow">All times Vancouver</span><h1>Prospect Watch</h1></header>
+    $("#app").innerHTML = `<header class="head"><span class="eyebrow">Canucks prospects and teams</span><h1>Prospect Watch</h1></header>
       <div class="empty">${loadErr ? "Couldn't load the latest data. Check your connection and reload the page." : "Loading the latest data…"}</div>`;
     return;
   }
@@ -445,18 +505,20 @@ function render(){
   const act = isTeams ? null : activePlayers();
   const actTeams = new Set(isTeams ? activeTeams().map(t => t.id) : act.map(p => p.team));
   const results = prefs.range === "res";
-  const limit = prefs.range === "all" ? "9999-12-31" : results ? now.date : addDays(now.date, Number(prefs.range));
-  const from = results ? "0000-01-01" : now.date;
-  let games = STATE.games.filter(g => actTeams.has(g.team) && g.d >= from && g.d <= limit && (!results || isDone(g, now) || g.score));
+  const day0 = todayShown();
+  const limit = prefs.range === "all" ? "9999-12-31" : results ? day0 : addDays(day0, Number(prefs.range));
+  const from = results ? "0000-01-01" : day0;
+  const shown = byShownDay(STATE.games.filter(g => actTeams.has(g.team))), at = shown.at;
+  let games = shown.sorted.filter(g => at.get(g).d >= from && at.get(g).d <= limit && (!results || isDone(g, now) || g.score));
   if(results) games = games.slice().reverse();
   const byDay = new Map();
-  games.forEach(g => { if(!byDay.has(g.d)) byDay.set(g.d, []); byDay.get(g.d).push(g); });
+  games.forEach(g => { const d = at.get(g).d; if(!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(g); });
 
   const cards = isTeams ? teamCards(now) : viewPlayers().map(p => {
     const t = teams[p.team] || {name:"Unknown team", league:""};
     const ng = nextGame(p, now);
     const on = prefs.sel.includes(p.id);
-    const nx = ng ? `<b>Next:</b> ${fmtDay(ng.d)} · ${fmtTime(ng.t)} ${ng.home===false?"@":"vs"} ${esc(ng.opp)}` : `<span style="color:var(--muted)">No upcoming games loaded</span>`;
+    const nx = ng ? `<b>Next:</b> ${whenTxt(ng)} ${ng.home===false?"@":"vs"} ${esc(ng.opp)}` : `<span style="color:var(--muted)">No upcoming games loaded</span>`;
     const isOut = /^out\b/i.test(p.note || "");
     return `<div class="pcard${on ? " on" : ""}">
       <button class="pbtn" type="button" data-pid="${esc(p.id)}" aria-pressed="${on}">
@@ -481,14 +543,14 @@ function render(){
       const open = expanded.has(gid);
       const tag = g.score ? scoreHtml(g.score) : done ? "Final" : where;
       return `<div class="game${done ? " done" : ""}${g.score ? " scored" : ""}${open ? " open" : ""}" role="button" tabindex="0" aria-expanded="${open}" data-gid="${esc(gid)}">
-        <div class="time">${fmtTime(g.t)}</div>
+        <div class="time">${fmtTime(at.get(g).t)}</div>
         <div class="who"><div class="pl">${names}</div>
           <div class="mu">${esc(t.short || t.name)} <span class="at">${vs}</span> ${esc(g.opp)} · <span class="lg ${leagueClass(t.league)}">${esc(t.league)}</span></div>
           ${g.note ? `<div class="note">${esc(g.note)}</div>` : ""}</div>
         <div class="tag${g.home===true && !g.score ? " home" : ""}">${tag}</div>
         ${open ? lineHtml(g, done, act) : ""}</div>`;
     }).join("");
-    return `<section class="day"><div class="dayh${d===now.date?" today":""}"><span>${d===now.date?"Today · ":""}${fmtDay(d)}</span><span class="cnt">${multi}</span></div>${rows}</section>`;
+    return `<section class="day"><div class="dayh${d===day0?" today":""}"><span>${d===day0?"Today · ":""}${fmtDay(d)}</span><span class="cnt">${multi}</span></div>${rows}</section>`;
   }).join("");
 
   const total = games.length;
@@ -510,7 +572,7 @@ function render(){
   const sub = isTeams
     ? `Canucks, Abbotsford and Giants games in one list. Tap a team to filter. Tap a game for the score.`
     : `${vp.length} player${vp.length===1?"":"s"} across ${nTeams} team${nTeams===1?"":"s"}. Tap a player to filter. Tap a game for their stats from it.`;
-  const eyebrow = view === "others" ? "Players you follow · all times Vancouver" : isTeams ? "Vancouver teams · all times Vancouver" : "Vancouver Canucks prospects · all times Vancouver";
+  const eyebrow = view === "others" ? "Players you follow" : isTeams ? "Vancouver teams" : "Vancouver Canucks prospects";
   const nav = navHtml();
   $("#app").innerHTML = `
     <nav class="tabs${STATE.wjc ? " four" : ""}" aria-label="Pages">${nav}</nav>
@@ -518,6 +580,7 @@ function render(){
       <span class="eyebrow">${eyebrow}</span>
       <h1>${isTeams ? "Team Schedules" : view === "others" ? "Player Watch" : "Prospect Watch"}</h1>
       <p class="sub">${sub}</p>
+      ${tzHtml()}
     </header>
     ${stale}
     ${STATE.notice && !isTeams ? `<div class="notice">${esc(STATE.notice)}</div>` : ""}
@@ -549,7 +612,7 @@ function calHtml(){
   const allHttps = addr("all-games.ics"), allWebcal = allHttps.replace(/^https:/, "webcal:");
   const what = view === "teams" ? "Canucks, Abbotsford and Giants games" : "games for every player on this tab";
   return `<details class="cal"${calOpen ? " open" : ""}><summary>Subscribe in your calendar</summary>
-    <p>Adds ${what} to your calendar and keeps them up to date. After each game the score goes in the title and stat lines go in the notes. Covers the last 30 days and the rest of the season${view === "teams" ? "" : ", plus World Juniors games"}. No alerts.</p>
+    <p>Adds ${what} to your calendar and keeps them up to date. After each game the score goes in the title and stat lines go in the notes. Covers the last 30 days and the rest of the season${view === "teams" ? "" : ", plus World Juniors games"}. No alerts. Game times follow your phone's time zone, so they're right when you travel.</p>
     <h3>iPhone or iPad</h3>
     <ol><li>On the iPhone, tap the button below.</li><li>Tap <b>Subscribe</b>, then <b>Add</b>.</li></ol>
     <a class="primary" href="${esc(webcal)}">Add to iPhone calendar</a>
@@ -590,6 +653,10 @@ document.addEventListener("click", e => {
   }
   const tg = e.target.closest("[data-tag]");
   if(tg){ const t = tg.dataset.tag; prefs.tags = Object.assign({}, prefs.tags, {[view]: tagSel() === t ? null : t}); savePrefs(); render(); return; }
+});
+document.addEventListener("change", e => {
+  const tz = e.target.closest && e.target.closest("[data-tz]");
+  if(tz){ prefs.tz = tz.value; savePrefs(); render(); const sel = $("[data-tz]"); if(sel) sel.focus({preventScroll: true}); }
 });
 document.addEventListener("keydown", e => {
   const gm = e.target.closest && e.target.closest("[data-gid]");

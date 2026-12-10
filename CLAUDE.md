@@ -16,6 +16,9 @@ All times are Vancouver time. British Columbia stays on UTC-7 all year from 2026
 - **Canucks prospects** and **Other players**: player cards (season stats, last-5 totals, season pts/game,
   draft line, tags, news note; "Out:" notes show in red), a league filter (from each player's team, not
   tags), a tag filter, and a day-by-day schedule. Tap a game for the player's stat line.
+- Every tab has a time zone picker under the title: Vancouver (default), Mountain, Central, Eastern,
+  Atlantic, Newfoundland, or the device's zone. Saved per device (prefs.tz in localStorage). Game days,
+  "Today", "Next:" and "Last updated" follow it; data.json stays in Vancouver time.
 - Each of these three tabs ends with "Subscribe in your calendar" (its .ics feed, iPhone and Google steps,
   then the All games calendar).
 - **Teams**: Vancouver Canucks (NHL), Abbotsford Canucks (AHL), Vancouver Giants (WHL).

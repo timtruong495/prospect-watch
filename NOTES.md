@@ -131,3 +131,28 @@ HockeyTech: https://lscluster.hockeytech.com/feed/?feed=modulekit&fmt=json&lang=
   merging, so a game on two tabs is one event (Abbotsford games with Cootes, Michigan games with Dervin and DuPont).
   Teams with no followed player keep the bare matchup title. Each calendar's UIDs start with its own name.
 - Checked with the Python icalendar parser (lines folded at 75 bytes, commas/semicolons escaped).
+
+## Time zone picker (2026-12-09)
+- Asked for by the owner: someone travels to Eastern time over the holidays. A select under each tab's
+  title (tzHtml, ZONES in index.html): Vancouver (default), Mountain, Central, Eastern, Atlantic,
+  Newfoundland, "This device's time zone". Saved in prefs.tz (localStorage), so it's per device.
+- data.json times stay Vancouver (UTC-7 all year). when(d, t) turns a game's Vancouver date and time into
+  the chosen zone with Intl.DateTimeFormat; games with no time keep their date. Vancouver itself is never
+  converted through the browser's America/Vancouver rules (a device's time zone data may predate BC's
+  switch), so "This device's time zone" on a Vancouver device also uses fixed UTC-7.
+- Schedules are re-sorted and grouped by the day in the chosen zone (byShownDay), so a late game can move
+  to the next day. The date ranges (7 days, 30 days, Results) and "Today" use today in the chosen zone.
+  isDone() still works in Vancouver time (same moment either way).
+- Checked: with Vancouver chosen, every tab and range renders exactly as before (text compared with the old
+  page). Calendar feeds need nothing: their times are UTC, so phones show them in their own zone.
+
+## World Juniors rosters (2026-12-09)
+- 2027 tournament: Edmonton and Red Deer, Dec 26 to Jan 5. Edmonton group CAN, CZE, LAT, NOR, SUI;
+  Red Deer group FIN, GER, SVK, SWE, USA.
+- Canada named its final 22 on Dec 7 (no selection camp this year): Cootes, Malhotra, Lin, DuPont; not
+  Dervin. Norway's full roster (Nov 30): Aaram-Olsen. Set "wjc" in follow.json for these five.
+- Still preliminary on Dec 9: Czechia (Novotny; camp from Dec 12) and USA (Rogowski, 29 players, camp
+  Dec 15-17, final roster about Dec 24). Left unset: the news task adds "wjc" once final, and update.py
+  also finds them in game lineups after their first game.
+- The Monday Dec 7 news run was at 4:48 AM, before Canada's announcement, and its broad search missed
+  Norway's roster, so no "wjc" had been set.

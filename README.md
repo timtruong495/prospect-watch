@@ -1,7 +1,10 @@
 # Prospect Watch
 
 Schedules, scores and stats for Vancouver Canucks prospects, other players worth following,
-and the Canucks, Abbotsford Canucks and Vancouver Giants. All times are Vancouver time.
+and the Canucks, Abbotsford Canucks and Vancouver Giants. Times are Vancouver time unless you
+pick another time zone at the top of the page (Mountain, Central, Eastern, Atlantic, Newfoundland,
+or "This device's time zone", which follows the phone when you travel). The choice is saved on
+each device separately, so changing it on one phone doesn't change it for anyone else.
 
 ## How it works
 
