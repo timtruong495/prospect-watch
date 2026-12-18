@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-18T12:32:45Z",
+  "standingsDateTimeUtc": "2026-12-18T18:49:30Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -317,7 +317,7 @@
     "conferenceName": "Eastern",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "divisionAbbrev": "M",
     "divisionHomeSequence": "2",
     "divisionL10Sequence": "2",
@@ -409,7 +409,7 @@
     "conferenceName": "Western",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "divisionAbbrev": "P",
     "divisionHomeSequence": "2",
     "divisionL10Sequence": "1",
@@ -500,7 +500,7 @@
     "conferenceName": "Eastern",
     "conferenceRoadSequence": "5",
     "conferenceSequence": "2",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "divisionAbbrev": "M",
     "divisionHomeSequence": "1",
     "divisionL10Sequence": "1",
@@ -841,8 +841,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4",
-    "team_id": "0"
+    "league_id": "4"
    },
    "Statviewtype": [
     {
