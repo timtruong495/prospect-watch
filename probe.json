@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-18T05:08:30Z",
+  "standingsDateTimeUtc": "2026-12-18T12:32:45Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -841,7 +841,8 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4"
+    "league_id": "4",
+    "team_id": "0"
    },
    "Statviewtype": [
     {
@@ -1443,7 +1444,7 @@
      "clinched_playoff_spot": "0",
      "clinched_group_title": "0",
      "clinched_conference": "0",
-     "overall_rank": "5",
+     "overall_rank": "6",
      "shootout_games_played": "4",
      "games_played": "33",
      "shootout_pct": "0.500",
