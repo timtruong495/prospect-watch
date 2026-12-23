@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-23T13:36:30Z",
+  "standingsDateTimeUtc": "2026-12-23T19:54:45Z",
   "standings": [
    {
     "conferenceAbbrev": "W",
@@ -317,7 +317,7 @@
     "conferenceName": "Western",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "divisionAbbrev": "P",
     "divisionHomeSequence": "2",
     "divisionL10Sequence": "1",
@@ -408,7 +408,7 @@
     "conferenceName": "Eastern",
     "conferenceRoadSequence": "1",
     "conferenceSequence": "1",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "divisionAbbrev": "M",
     "divisionHomeSequence": "2",
     "divisionL10Sequence": "3",
@@ -500,7 +500,7 @@
     "conferenceName": "Western",
     "conferenceRoadSequence": "2",
     "conferenceSequence": "2",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "divisionAbbrev": "C",
     "divisionHomeSequence": "4",
     "divisionL10Sequence": "2",
@@ -1803,23 +1803,6 @@
     "powered_by_url": "http://hockeytech.com"
    }
   }
- },
- "chn.schedule": {
-  "rows": [
-   "02 Fri W 2 - 1 ot at Alaska (nc) 7:07 AT Box Metrics",
-   "03 Sat W 4 - 0 at Alaska (nc) 7:07 AT Box Metrics",
-   "10 Sat W 3 - 1 Brown (ex) 7:00 ET",
-   "16 Fri L 1 - 2 at Vermont 7:00 ET Box Metrics",
-   "17 Sat W 2 - 1 ot at Vermont 7:00 ET Box Metrics",
-   "22 Thu L 4 - 5 ot at Connecticut 7:00 ET Box Metrics",
-   "24 Sat W 6 - 3 Connecticut 7:00 ET Box Metrics",
-   "30 Fri W 7 - 2 Maine 7:00 ET Box Metrics",
-   "31 Sat W 3 - 2 ot Maine 6:00 ET Box Metrics",
-   "06 Fri W 6 - 2 at Michigan State (nc) 7:00 ET Box Metrics",
-   "07 Sat L 0 - 5 at Michigan State (nc) 4:30 ET Box Metrics",
-   "10 Tue L 5 - 6 Harvard (nc) 7:00 ET Box Metrics"
-  ],
-  "parsed": 38
  },
  "ahl.gamelog": {
   "SiteKit": {
