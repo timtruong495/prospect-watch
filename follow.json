@@ -83,7 +83,8 @@
    "tags": [],
    "ids": {
     "eliteprospects": 915961
-   }
+   },
+   "wjc": "USA"
   },
   {
    "key": "p4",
@@ -192,6 +193,24 @@
    },
    "tags": [],
    "ids": {}
+  },
+  {
+   "key": "p-bernat",
+   "name": "Lucian Bernat",
+   "list": "canucks",
+   "pos": "W",
+   "league": "OHL",
+   "team": "Owen Sound Attack",
+   "teamKey": "ows",
+   "draft": {
+    "team": "VAN",
+    "year": 2026,
+    "round": 6,
+    "pick": 176
+   },
+   "tags": [],
+   "ids": {},
+   "wjc": "SVK"
   },
   {
    "key": "pzywkmh",

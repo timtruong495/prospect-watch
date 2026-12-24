@@ -156,3 +156,5 @@ HockeyTech: https://lscluster.hockeytech.com/feed/?feed=modulekit&fmt=json&lang=
   also finds them in game lineups after their first game.
 - The Monday Dec 7 news run was at 4:48 AM, before Canada's announcement, and its broad search missed
   Norway's roster, so no "wjc" had been set.
+- 2026-12-24: added Lucian Bernat (Owen Sound, OHL; on Slovakia's final roster) to follow.json. Set Rogowski to
+  "USA" by hand: the final US roster came out Dec 23, but the Dec 24 news run still had him as preliminary.
