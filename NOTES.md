@@ -160,7 +160,7 @@ HockeyTech: https://lscluster.hockeytech.com/feed/?feed=modulekit&fmt=json&lang=
   "USA" by hand: the final US roster came out Dec 23, but the Dec 24 news run still had him as preliminary.
 
 ## Extra update runs for the World Juniors (2026-12-24)
-- GitHub ran the update 7 to 9 times a day until Dec 7, then 1 to 4 a day (11 planned). From Dec 17 to 24 the
+- GitHub ran the update about 8 times a day until Dec 7, then 1 to 4 a day (11 planned). From Dec 17 to 24 the
   next planned time after each run started about 5 hours late (median), and the times in between were skipped.
   It's GitHub-wide, not this project: github.com/orgs/community/discussions/215049, 215300, 215438.
 - Added 24 schedule lines to update.yml: every hour at :37, Dec 26 to Jan 6 (UTC dates, same every year).
