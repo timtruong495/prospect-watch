@@ -158,3 +158,17 @@ HockeyTech: https://lscluster.hockeytech.com/feed/?feed=modulekit&fmt=json&lang=
   Norway's roster, so no "wjc" had been set.
 - 2026-12-24: added Lucian Bernat (Owen Sound, OHL; on Slovakia's final roster) to follow.json. Set Rogowski to
   "USA" by hand: the final US roster came out Dec 23, but the Dec 24 news run still had him as preliminary.
+
+## Extra update runs for the World Juniors (2026-12-24)
+- GitHub ran the update 7 to 9 times a day until Dec 7, then 1 to 4 a day (11 planned). From Dec 17 to 24 the
+  next planned time after each run started about 5 hours late (median), and the times in between were skipped.
+  It's GitHub-wide, not this project: github.com/orgs/community/discussions/215049, 215300, 215438.
+- Added 24 schedule lines to update.yml: every hour at :37, Dec 26 to Jan 6 (UTC dates, same every year).
+  They're separate lines on purpose: in discussion 215049, five separate daily lines still got 65 of 72 planned
+  runs, while an hourly schedule got about 11 of 128. Each line's two times are 12 hours apart, so a late run
+  is less likely to swallow the next one.
+- Not proven on this project yet: check the run list on Dec 26. If runs still come hours apart, the next options
+  are a run that repeats the update for a few hours once GitHub starts it, or starting the workflow from
+  outside GitHub. If the separate lines work, the year-round line can be split the same way.
+- The old schedule comment said 4 PM to midnight plus 6 AM and noon. With BC on UTC-7 all year it's 5 PM to 1 AM
+  plus 7 AM and 1 PM: descriptions corrected, times unchanged.

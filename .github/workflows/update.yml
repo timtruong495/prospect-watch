@@ -1,8 +1,35 @@
 name: Update data
 on:
   schedule:
-    # times are UTC: hourly from 4 PM to midnight Vancouver time, plus 6 AM and noon
+    # times are UTC: hourly from 5 PM to 1 AM Vancouver time, plus 7 AM and 1 PM
     - cron: "7 0-8,14,20 * * *"
+    # Extra runs for the World Juniors: every hour, Dec 26 to Jan 6 (UTC dates; the final ends early on Jan 6).
+    # Keep these as separate lines. When GitHub runs late it skips most times on a combined line like the
+    # one above, but separate lines tend to get their own run. See NOTES.md, 2026-12-24.
+    - cron: "37 0,12 26-31 12 *"
+    - cron: "37 1,13 26-31 12 *"
+    - cron: "37 2,14 26-31 12 *"
+    - cron: "37 3,15 26-31 12 *"
+    - cron: "37 4,16 26-31 12 *"
+    - cron: "37 5,17 26-31 12 *"
+    - cron: "37 6,18 26-31 12 *"
+    - cron: "37 7,19 26-31 12 *"
+    - cron: "37 8,20 26-31 12 *"
+    - cron: "37 9,21 26-31 12 *"
+    - cron: "37 10,22 26-31 12 *"
+    - cron: "37 11,23 26-31 12 *"
+    - cron: "37 0,12 1-6 1 *"
+    - cron: "37 1,13 1-6 1 *"
+    - cron: "37 2,14 1-6 1 *"
+    - cron: "37 3,15 1-6 1 *"
+    - cron: "37 4,16 1-6 1 *"
+    - cron: "37 5,17 1-6 1 *"
+    - cron: "37 6,18 1-6 1 *"
+    - cron: "37 7,19 1-6 1 *"
+    - cron: "37 8,20 1-6 1 *"
+    - cron: "37 9,21 1-6 1 *"
+    - cron: "37 10,22 1-6 1 *"
+    - cron: "37 11,23 1-6 1 *"
   workflow_dispatch:
 permissions:
   contents: write

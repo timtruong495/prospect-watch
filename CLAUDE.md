@@ -33,9 +33,10 @@ All times are Vancouver time. British Columbia stays on UTC-7 all year from 2026
 - `notes.json`: one news note per player key (written by the news task).
 - `wjc_lines.json`: World Juniors stat lines for games without Canada (written by the stat-lines tasks).
 - `update.py`: pulls all data and rewrites `data.json` and `ids.json`. Python standard library only.
-- `.github/workflows/update.yml`: runs `update.py --probe` at :07 past the hour, 4 PM to midnight plus
-  6 AM and noon Vancouver time, and commits as prospect-watch-bot ("Update data"). Main gets these
-  commits all the time, so fetch and rebase before pushing.
+- `.github/workflows/update.yml`: runs `update.py --probe` at :07 past the hour, 5 PM to 1 AM plus
+  7 AM and 1 PM Vancouver time, and every hour at :37 during the World Juniors (Dec 26 to Jan 6, UTC
+  dates). Commits as prospect-watch-bot ("Update data"). Main gets these commits all the time, so fetch
+  and rebase before pushing. GitHub often starts these runs hours late or skips them (NOTES.md, 2026-12-24).
 - `canucks-prospects.ics`, `other-players.ics`, `teams.ics`: calendar feeds, one per tab, plus
   `all-games.ics` (all three in one, each game once, so games on two tabs don't show twice). Written by
   update.py (`update.py --calendars` rebuilds them from data.json without downloading).
