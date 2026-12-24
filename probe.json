@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-24T20:58:45Z",
+  "standingsDateTimeUtc": "2026-12-24T21:20:30Z",
   "standings": [
    {
     "conferenceAbbrev": "W",
@@ -1316,7 +1316,8 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "26"
+    "league_id": "26",
+    "team_id": "0"
    },
    "Statviewtype": [
     {
@@ -1821,66 +1822,6 @@
   ],
   "parsed": 38
  },
- "ohl.teams": {
-  "SiteKit": {
-   "Parameters": {
-    "feed": "modulekit",
-    "fmt": "json",
-    "lang": "en",
-    "client_code": "ohl",
-    "key": "2976319eb44abe94",
-    "view": "teamsbyseason",
-    "season_id": "88",
-    "lang_id": "1",
-    "league_id": "1"
-   },
-   "Teamsbyseason": [
-    {
-     "id": "7",
-     "name": "Barrie Colts",
-     "city": "Barrie",
-     "code": "BAR",
-     "nickname": "Colts",
-     "team_caption": "",
-     "division_id": "2",
-     "division_long_name": "Central Division",
-     "division_short_name": "Central",
-     "team_logo_url": "https://assets.leaguestat.com/ohl/logos/7.png"
-    },
-    {
-     "id": "18",
-     "name": "Brampton Steelheads",
-     "city": "Brampton",
-     "code": "BRAM",
-     "nickname": "Steelheads",
-     "team_caption": "",
-     "division_id": "2",
-     "division_long_name": "Central Division",
-     "division_short_name": "Central",
-     "team_logo_url": "https://assets.leaguestat.com/ohl/logos/18.jpg"
-    },
-    {
-     "id": "1",
-     "name": "Brantford Bulldogs",
-     "city": "Brantford",
-     "code": "BFD",
-     "nickname": "Bulldogs",
-     "team_caption": "",
-     "division_id": "1",
-     "division_long_name": "East Division",
-     "division_short_name": "East",
-     "team_logo_url": "https://assets.leaguestat.com/ohl/logos/1.png"
-    },
-    "... 20 items"
-   ],
-   "Copyright": {
-    "required_copyright": "Official statistics provided by Ontario Hockey League",
-    "required_link": "http://leaguestat.com",
-    "powered_by": "Powered by HockeyTech.com",
-    "powered_by_url": "http://hockeytech.com"
-   }
-  }
- },
  "ahl.gamelog": {
   "SiteKit": {
    "Parameters": {
@@ -2200,184 +2141,6 @@
      "... 30 items"
     ]
    },
-   "Copyright": {
-    "required_copyright": "Official statistics provided by Ontario Hockey League",
-    "required_link": "http://leaguestat.com",
-    "powered_by": "Powered by HockeyTech.com",
-    "powered_by_url": "http://hockeytech.com"
-   }
-  }
- },
- "ohl.roster": {
-  "SiteKit": {
-   "Parameters": {
-    "feed": "modulekit",
-    "fmt": "json",
-    "lang": "en",
-    "client_code": "ohl",
-    "key": "2976319eb44abe94",
-    "view": "roster",
-    "team_id": "11",
-    "season_id": "88",
-    "lang_id": "1",
-    "league_id": "1"
-   },
-   "Roster": [
-    {
-     "id": "9428",
-     "person_id": "9173",
-     "active": "1",
-     "first_name": "Julian",
-     "last_name": "Brown",
-     "phonetic_name": "Ju-Lian B-Rown",
-     "display_name": "Ju-Lian B-Rown",
-     "shoots": "L",
-     "hometown": "Montclair",
-     "homeprov": "NJ",
-     "homecntry": "United States",
-     "homeplace": "Montclair, NJ",
-     "birthtown": "",
-     "birthprov": "",
-     "birthcntry": "",
-     "birthplace": "",
-     "height": "6.04",
-     "weight": "225",
-     "height_hyphenated": "6-04",
-     "hidden": "0",
-     "current_team": "",
-     "grad_year": "",
-     "player_id": "9428",
-     "status": "",
-     "birthdate": "2006-04-10",
-     "birthdate_year": "'06",
-     "rawbirthdate": "2006-04-10",
-     "latest_team_id": "11",
-     "veteran_status": "2",
-     "veteran_description": "",
-     "team_id": "11",
-     "team_name": "Owen Sound Attack",
-     "division": "Midwest Division",
-     "tp_jersey_number": "5",
-     "rookie": "0",
-     "position_id": "1",
-     "position": "D",
-     "nhlteam": "",
-     "playerId": "9428",
-     "isRookie": "&nbsp;",
-     "h": "6.04",
-     "w": "225",
-     "draft_status": "LDN FA (OHL) 2025",
-     "draftinfo": [
-      "{...}",
-      "... 1 items"
-     ],
-     "name": "Julian Brown",
-     "player_image": "https://assets.leaguestat.com/ohl/240x240/9428.jpg"
-    },
-    {
-     "id": "9367",
-     "person_id": "9108",
-     "active": "1",
-     "first_name": "Brody",
-     "last_name": "Cook",
-     "phonetic_name": "K-oo-K",
-     "display_name": "",
-     "shoots": "R",
-     "hometown": "Birmingham",
-     "homeprov": "MI",
-     "homecntry": "United States",
-     "homeplace": "Birmingham, MI",
-     "birthtown": "",
-     "birthprov": "",
-     "birthcntry": "",
-     "birthplace": "",
-     "height": "6.00",
-     "weight": "190",
-     "height_hyphenated": "6-00",
-     "hidden": "0",
-     "current_team": "",
-     "grad_year": "",
-     "player_id": "9367",
-     "status": "",
-     "birthdate": "2007-04-06",
-     "birthdate_year": "'07",
-     "rawbirthdate": "2007-04-06",
-     "latest_team_id": "11",
-     "veteran_status": "2",
-     "veteran_description": "",
-     "team_id": "11",
-     "team_name": "Owen Sound Attack",
-     "division": "Midwest Division",
-     "tp_jersey_number": "6",
-     "rookie": "0",
-     "position_id": "2",
-     "position": "RW",
-     "nhlteam": "",
-     "playerId": "9367",
-     "isRookie": "&nbsp;",
-     "h": "6.00",
-     "w": "190",
-     "draft_status": "LDN FA (OHL) 2025",
-     "draftinfo": [
-      "{...}",
-      "... 1 items"
-     ],
-     "name": "Brody Cook",
-     "player_image": "https://assets.leaguestat.com/ohl/240x240/9367.jpg"
-    },
-    {
-     "id": "9801",
-     "person_id": "9593",
-     "active": "1",
-     "first_name": "Lucas",
-     "last_name": "Prud'homme",
-     "phonetic_name": "Prude-Home",
-     "display_name": "",
-     "shoots": "L",
-     "hometown": "Ottawa",
-     "homeprov": "ON",
-     "homecntry": "Canada",
-     "homeplace": "Ottawa, ON",
-     "birthtown": "",
-     "birthprov": "",
-     "birthcntry": "",
-     "birthplace": "",
-     "height": "6.02",
-     "weight": "206",
-     "height_hyphenated": "6-02",
-     "hidden": "0",
-     "current_team": "",
-     "grad_year": "",
-     "player_id": "9801",
-     "status": "",
-     "birthdate": "2007-04-10",
-     "birthdate_year": "'07",
-     "rawbirthdate": "2007-04-10",
-     "latest_team_id": "11",
-     "veteran_status": "2",
-     "veteran_description": "",
-     "team_id": "11",
-     "team_name": "Owen Sound Attack",
-     "division": "Midwest Division",
-     "tp_jersey_number": "7",
-     "rookie": "0",
-     "position_id": "3",
-     "position": "LW",
-     "nhlteam": "",
-     "playerId": "9801",
-     "isRookie": "&nbsp;",
-     "h": "6.02",
-     "w": "206",
-     "draft_status": "OS (OHL) 2023",
-     "draftinfo": [
-      "{...}",
-      "... 1 items"
-     ],
-     "name": "Lucas Prud'homme",
-     "player_image": "https://assets.leaguestat.com/ohl/240x240/9801.jpg"
-    },
-    "... 22 items"
-   ],
    "Copyright": {
     "required_copyright": "Official statistics provided by Ontario Hockey League",
     "required_link": "http://leaguestat.com",
