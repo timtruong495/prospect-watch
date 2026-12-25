@@ -188,3 +188,17 @@ HockeyTech: https://lscluster.hockeytech.com/feed/?feed=modulekit&fmt=json&lang=
 - Tested: a year of wake-ups against a stand-in for GitHub, single runs in Miniflare 4 (version 5 changed its
   options), and `wrangler deploy --dry-run`. To check it's live: "Update data" runs with the event
   workflow_dispatch at :05, :25 and :45.
+
+## Page improvements (2026-12-25)
+- Asked for by the owner after a review at iPhone size: right "Next" games during the World Juniors, today first
+  on the World Juniors tab, refresh on return, On now / Score soon instead of an early "Final", a Today box,
+  stat lines in result rows, player pages, icon and link preview, Medvedev's goals-against average.
+- Tapping a player card used to filter the schedule, three screens further down. It now opens the player's page,
+  so prefs.sel and prefs.wsel are gone (old saved ones are ignored). Team cards still filter.
+- Away from the club: 20 club games between Dec 26 and Jan 5 were listed under players at the tournament. Club
+  games come back the day after a country loses its quarterfinal or plays its relegation or medal game.
+- "Didn't play" for AHL, OHL, WHL and NHL is only saved 8 hours after the start, because a game log can come in
+  after the final score. Until then the row says "stats soon".
+- Goals-against average: goals against per 60 minutes, from the ice time in each game line.
+- Tested with Playwright at 340, 402 and 1200 px, light and dark, on six simulated days from Dec 24 to Jan 8
+  (invented scores), plus the whole of update.py offline with stand-in feeds.
