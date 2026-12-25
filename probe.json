@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-24T21:20:30Z",
+  "standingsDateTimeUtc": "2026-12-25T00:07:15Z",
   "standings": [
    {
     "conferenceAbbrev": "W",
@@ -1316,8 +1316,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "26",
-    "team_id": "0"
+    "league_id": "26"
    },
    "Statviewtype": [
     {
