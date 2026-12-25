@@ -33,10 +33,15 @@ All times are Vancouver time. British Columbia stays on UTC-7 all year from 2026
 - `notes.json`: one news note per player key (written by the news task).
 - `wjc_lines.json`: World Juniors stat lines for games without Canada (written by the stat-lines tasks).
 - `update.py`: pulls all data and rewrites `data.json` and `ids.json`. Python standard library only.
-- `.github/workflows/update.yml`: runs `update.py --probe` at :07 past the hour, 5 PM to 1 AM plus
-  7 AM and 1 PM Vancouver time, and every hour at :37 during the World Juniors (Dec 26 to Jan 6, UTC
-  dates). Commits as prospect-watch-bot ("Update data"). Main gets these commits all the time, so fetch
-  and rebase before pushing. GitHub often starts these runs hours late or skips them (NOTES.md, 2026-12-24).
+- `.github/workflows/update.yml`: the "Update data" job. Runs `update.py --probe` and commits as
+  prospect-watch-bot. Main gets these commits all the time, so fetch and rebase before pushing.
+- `timer/index.js` + `wrangler.jsonc`: the main timer, a small Cloudflare Worker on the owner's free
+  account that starts `update.yml` through GitHub's API. Its hours are in `isDue()`. Cloudflare publishes
+  changes to it once they're on main. Setup and key renewal: README.md, "What starts the updates". The key
+  is the Cloudflare secret `GITHUB_KEY`: the owner makes it and pastes it there, never in chat.
+- Backup timer: the schedule in `update.yml` (:07 past the hour, 5 PM to 1 AM plus 7 AM and 1 PM Vancouver
+  time, and hourly at :37 for the World Juniors). GitHub often starts these hours late or skips them
+  (NOTES.md, 2026-12-24).
 - `canucks-prospects.ics`, `other-players.ics`, `teams.ics`: calendar feeds, one per tab, plus
   `all-games.ics` (all three in one, each game once, so games on two tabs don't show twice). Written by
   update.py (`update.py --calendars` rebuilds them from data.json without downloading).

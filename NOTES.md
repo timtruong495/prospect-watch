@@ -172,3 +172,19 @@ HockeyTech: https://lscluster.hockeytech.com/feed/?feed=modulekit&fmt=json&lang=
   outside GitHub. If the separate lines work, the year-round line can be split the same way.
 - The old schedule comment said 4 PM to midnight plus 6 AM and noon. With BC on UTC-7 all year it's 5 PM to 1 AM
   plus 7 AM and 1 PM: descriptions corrected, times unchanged.
+
+## Cloudflare timer (2026-12-24)
+- Why: GitHub's schedule is unreliable (above), but runs started through its API begin within seconds (9 of 9
+  since November, 2 to 7 s). So a Cloudflare cron trigger (free plan: 5 per account) calls workflow_dispatch on
+  update.yml. The updates stay on GitHub: update.py is Python, and free Workers get 10 ms of CPU and 50 requests
+  a run (an update makes 22 to 31, more after college game nights).
+- Hours in isDue() come from this season's 637 followed games with a start time: 90% end between 4 PM and 1 AM
+  Vancouver, 7% on weekends from 1 to 4 PM. That's 38 updates on a weekday, 44 on a weekend or World Juniors day
+  and about 12,100 a year. Each adds about 9 KB to the repository (2.3 MB after 264).
+- wrangler.jsonc is at the top level and named prospect-watch, like the repository, so importing the project on
+  Cloudflare needs no settings. Build watch paths (timer/*, wrangler.jsonc) stop a rebuild after every update.
+- The key is a fine-grained GitHub token: this repository only, Actions read and write, 280 days (an end date in
+  October, not during the World Juniors). If it's missing or refused, the run shows as an error on Cloudflare.
+- Tested: a year of wake-ups against a stand-in for GitHub, single runs in Miniflare 4 (version 5 changed its
+  options), and `wrangler deploy --dry-run`. To check it's live: "Update data" runs with the event
+  workflow_dispatch at :05, :25 and :45.

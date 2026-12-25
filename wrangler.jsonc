@@ -1,0 +1,13 @@
+// Cloudflare settings for the timer in timer/index.js. Cloudflare only runs the timer: GitHub still
+// hosts the site and runs the updates.
+{
+  // Must match the project's name on Cloudflare, or its builds fail.
+  "name": "prospect-watch",
+  "main": "timer/index.js",
+  "compatibility_date": "2026-12-01",
+  // The timer has no web address: it only runs on this schedule, so nobody else can set it off.
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": { "crons": ["5,25,45 * * * *"] },
+  "observability": { "enabled": true }
+}
