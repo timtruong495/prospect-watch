@@ -15,7 +15,17 @@ All times are Vancouver time. British Columbia stays on UTC-7 all year from 2026
 ## Tabs
 - **Canucks prospects** and **Other players**: player cards (season stats, last-5 totals, season pts/game,
   draft line, tags, news note; "Out:" notes show in red), a league filter (from each player's team, not
-  tags), a tag filter, and a day-by-day schedule. Tap a game for the player's stat line.
+  tags), a tag filter, and a day-by-day schedule. Finished games show how each player did in the row
+  ("1G 2A", "no points", "didn't play"); tap a game for the full stat line.
+- **Player pages** (`#p/<key>`, opened from any player card): World Juniors and season stats, game log, next
+  games. Back returns to the same spot on the tab it was opened from.
+- Every tab starts with a **Today box** (`todayHtml()`): today's games, or the next day with games, plus
+  yesterday's results until today's first game starts. Filters don't change it.
+- `phase()` decides a game's status: On now for 2 h 45 min after the start, then Score soon, and No score
+  after 18 hours. The page also reloads its data as soon as someone comes back to it.
+- While a player is at the World Juniors, his club's games aren't listed under his name (page and calendars);
+  his tournament games are listed instead. update.py works out until when (`wjc_away()`, saved as "away" and
+  "done" in data.json's wjc.players).
 - Every tab has a time zone picker under the title: Vancouver (default), Mountain, Central, Eastern,
   Atlantic, Newfoundland, or the device's zone. Saved per device (prefs.tz in localStorage). Game days,
   "Today", "Next:" and "Last updated" follow it; data.json stays in Vancouver time.
@@ -23,7 +33,8 @@ All times are Vancouver time. British Columbia stays on UTC-7 all year from 2026
   then the All games calendar).
 - **Teams**: Vancouver Canucks (NHL), Abbotsford Canucks (AHL), Vancouver Giants (WHL).
 - **World Juniors** (only Dec 1 to Jan 12): whole tournament schedule, group standings, cards for followed
-  players on national teams, Canucks prospects / Other players filter. Regular cards link to it.
+  players on national teams, Canucks prospects / Other players filter. Finished days are folded away.
+  Regular cards link to it.
 
 ## Files
 - `index.html`: the whole page (inline CSS and JS). Reads `data.json`.
@@ -45,6 +56,8 @@ All times are Vancouver time. British Columbia stays on UTC-7 all year from 2026
 - `canucks-prospects.ics`, `other-players.ics`, `teams.ics`: calendar feeds, one per tab, plus
   `all-games.ics` (all three in one, each game once, so games on two tabs don't show twice). Written by
   update.py (`update.py --calendars` rebuilds them from data.json without downloading).
+- `icons/` and `manifest.webmanifest`: home-screen icon and app name, and the picture for shared links (the
+  `og:` tags in `index.html`). Original art: never use team or league logos.
 - `ids.json` (cached league ids), `probe.json` (raw feed shapes for debugging), `README.md` (owner-facing
   how-to), `NOTES.md` (detailed technical log: read it before changing data code).
 - `__pycache__/update.cpython-313.pyc` is tracked by mistake: don't commit changes to it.

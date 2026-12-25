@@ -116,6 +116,18 @@ def ordinal(n):
     return "%d%s" % (n, "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th"))
 
 
+def secs(v):
+    """Ice time like '58:32' in seconds (0 if there's none)."""
+    m, _, x = str(v or "").partition(":")
+    return int(m) * 60 + int(x or 0) if m.isdigit() and (x or "0").isdigit() else 0
+
+
+def settled(gm, hours=8):
+    """True once a finished game's player stats have had time to come in."""
+    start = dt.datetime.fromisoformat("%sT%s" % (gm["d"], gm.get("t") or "23:59")).replace(tzinfo=BC)
+    return dt.datetime.now(BC) - start > dt.timedelta(hours=hours)
+
+
 def result(f, a, ot=None):
     s = {"f": f, "a": a, "res": "W" if f > a else "L"}
     if ot:
@@ -474,6 +486,9 @@ def season_stats(lines_by_game, games, goalie, league, team_name, url):
         st.update(w=sum(1 for _, l in played if l.get("dec") == "W"), l=sum(1 for _, l in played if l.get("dec") == "L"))
         if sv + ga:
             st["svpct"] = ("%.3f" % (sv / (sv + ga))).lstrip("0")
+        ice = [secs(l.get("min")) for _, l in played]
+        if all(ice):  # goals against per 60 minutes, only when every game has its ice time
+            st["gaa"] = "%.2f" % (ga * 3600 / sum(ice))
     else:
         for k in ("g", "a", "pts", "pim", "pm"):
             st[k] = sum(l.get(k) or 0 for _, l in played)
@@ -616,6 +631,19 @@ def wjc_standings(games):
     return sorted(tables, key=lambda t: t["name"])
 
 
+def wjc_away(games, abbr):
+    """How long a country's players are away from their clubs: {"away": last day, "done": True once their
+    tournament is over}. The last day is the tournament's last day while they're still in it."""
+    for gm in games:
+        if not gm.get("final") or abbr not in (gm["home"]["abbr"], gm["away"]["abbr"]):
+            continue
+        us, them = ("home", "away") if gm["home"]["abbr"] == abbr else ("away", "home")
+        rnd = gm["round"].lower()
+        if rnd.startswith(("releg", "bronze", "gold")) or (rnd.startswith("quarter") and gm[us]["score"] < gm[them]["score"]):
+            return {"away": gm["d"], "done": True}
+    return {"away": max((gm["d"] for gm in games if gm.get("d")), default="")}
+
+
 def wjc_update(year, follow, old_wjc, manual):
     """The World Juniors block for data.json."""
     season = wjc_season(year)
@@ -689,7 +717,8 @@ def wjc_update(year, follow, old_wjc, manual):
             names[gm[side]["abbr"]] = gm[side]["name"]
     return {"year": year, "title": "%d IIHF World Junior Championship" % year, "url": url,
             "summary": WJC_BASE.format(season=season) + "game-summary/",
-            "players": {k: {"country": c, "countryName": names.get(c, c)} for k, c in country.items()},
+            "players": {k: dict({"country": c, "countryName": names.get(c, c)}, **wjc_away(games, c))
+                        for k, c in country.items()},
             "found": found, "games": games, "groups": wjc_standings(games), "missing": missing}
 
 
@@ -814,6 +843,14 @@ def club_events(data, labels, which, tab, start, stamp, cal):
         on_team.setdefault(p["team"], []).append(p)
     keys = set(on_team) | ({k for k, t in teams.items() if t.get("followed")} if which in ("teams", "all") else set())
     norm_label = {norm(labels[k]): k for k in keys}
+    wjc = data.get("wjc") or {}
+    away = {k: v["away"] for k, v in (wjc.get("players") or {}).items() if v.get("away")}
+    first = min((gm["d"] for gm in wjc.get("games", []) if gm.get("d")), default="")
+
+    def here(p, gm):  # False while he's away at the World Juniors (unless he did play)
+        l = (gm.get("lines") or {}).get(p["id"])
+        return not (first <= gm["d"] <= away.get(p["id"], "") and (not l or l.get("dnp")))
+
     groups = {}  # one entry per game, even when two followed teams play each other
     for gm in data["games"]:
         if gm["team"] not in keys or not gm.get("d") or gm["d"] < start:
@@ -833,7 +870,10 @@ def club_events(data, labels, which, tab, start, stamp, cal):
         title = "%s %s %s" % (labels[main["team"]], "@" if main.get("home") is False else "vs", main.get("opp"))
         if main.get("ex"):
             title += " (exhibition)"
-        names = [last_name(p["name"]) for k in ts for p in on_team.get(k, [])]
+        by_team = {gm["team"]: gm for gm in gms}
+        names = [last_name(p["name"]) for k in ts for p in on_team.get(k, []) if here(p, by_team[k])]
+        if not names and not any(k in keys and (is_teams or which == "all") and teams[k].get("followed") for k in ts):
+            continue  # everyone followed on this team is away
         if names and not is_teams:
             title += " · " + ", ".join(names)
         notes = []
@@ -845,11 +885,12 @@ def club_events(data, labels, which, tab, start, stamp, cal):
         else:
             joiner = " at " if main.get("home") is False else " vs "
             notes.append(joiner.join(teams[k]["name"] for k in ts) + " · " + lg)
-        by_team = {gm["team"]: gm for gm in gms}
         for k in ts:
             for p in on_team.get(k, []) if not is_teams else [p for p in data["players"] if p["team"] == k]:
                 l = (by_team[k].get("lines") or {}).get(p["id"])
-                if by_team[k].get("score"):
+                if not here(p, by_team[k]):
+                    notes.append(p["name"] + ": at the World Juniors")
+                elif by_team[k].get("score"):
                     notes.append("%s: %s" % (p["name"], line_txt(l) if l else "no stat line yet"))
                 else:
                     notes.append(p["name"] + ("" if len(ts) == 1 else " (%s)" % labels[k]))
@@ -1076,7 +1117,7 @@ def main():
                         lines = gm.setdefault("lines", {})
                         if gm["gid"] in log:
                             lines[key] = log[gm["gid"]]
-                        elif key not in lines:
+                        elif key not in lines and settled(gm):
                             lines[key] = {"dnp": True}
                     st = season_stats(log, tg, goalie, lg, t["name"], url)
                     if st:

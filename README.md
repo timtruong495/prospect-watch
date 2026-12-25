@@ -18,6 +18,11 @@ and box-score pages instead. It knows Boston University, Michigan, Michigan Stat
 For a player at another school, add `"ids": {"chnTeam": "School-Name/NN"}` to the player, taken
 from the school's schedule address on collegehockeynews.com (`/schedules/team/School-Name/NN`).
 
+## Put it on your phone's home screen
+
+On an iPhone, open the site in Safari, tap **Share**, then **Add to Home Screen**. It gets its own icon and
+opens like an app. Its time zone and other choices are saved separately from Safari's.
+
 ## Calendar feeds
 
 Each tab (Canucks prospects, Other players, Teams) has its own calendar file that phones can
@@ -28,7 +33,7 @@ don't show up twice. `update.py` rewrites
 them at every update, next to `data.json`. Each game is one event, 2.5 hours long (all day when
 there's no start time yet). After a game the score goes in the title and stat lines in the notes.
 They cover the last 30 days and the rest of the season, plus World Juniors games with your
-players. The "Subscribe in your calendar" link at the bottom of each tab has the iPhone and
+players. While a player is away at the World Juniors, his club's games leave out his name. The "Subscribe in your calendar" link at the bottom of each tab has the iPhone and
 Google Calendar steps. Players added to `follow.json` show up in the calendar at the next update.
 
 ## World Juniors (Dec 26 to Jan 5)
@@ -71,7 +76,9 @@ and fills in the schedule and stats. To remove a player, delete their block.
 1. **Add the project to Cloudflare.** On dash.cloudflare.com, open **Workers & Pages**, click **Create
    application**, then **GitHub** (it may say **Import a repository**), and pick `prospect-watch`. If it
    isn't listed, follow the link there to give Cloudflare access to it. Leave every setting as it is and
-   click **Save and Deploy**. It gets no web address: that's normal for a timer.
+   click **Save and Deploy**. It gets no web address: that's normal for a timer. Then check on
+   [GitHub](https://github.com/settings/installations) that **Cloudflare Workers and Pages > Configure >
+   Repository access** lists `prospect-watch`. Without it, Cloudflare never hears about changes.
 2. **Make a key on GitHub.** Open
    [this page](https://github.com/settings/personal-access-tokens/new?name=Prospect+Watch+timer&description=Lets+the+Cloudflare+timer+start+Update+data&target_name=timtruong495&expires_in=280&actions=write):
    the name, end date and permission are filled in. Under **Repository access**, choose **Only select
@@ -84,6 +91,9 @@ and fills in the schedule and stats. To remove a player, delete their block.
    with `timer/*` and `wrangler.jsonc`. Otherwise Cloudflare rebuilds the timer after every score update.
 
 Never put the key in a file, a chat or an email. It only works for this project's updates.
+
+If updates don't start at :05, :25 and :45, first check that `GITHUB_KEY` is still listed under **Variables and
+Secrets**, with the type Secret.
 
 ### Renew the key (once a year)
 
