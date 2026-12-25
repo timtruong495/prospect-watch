@@ -9,7 +9,7 @@ each device separately, so changing it on one phone doesn't change it for anyone
 ## How it works
 
 - `index.html` is the page. It reads `data.json`.
-- `update.py` runs on a schedule (see `.github/workflows/update.yml`), pulls the latest
+- `update.py` runs on a schedule (see "What starts the updates" below), pulls the latest
   schedules, scores and stats from the NHL, AHL, OHL and WHL data feeds, and rewrites `data.json`.
 - `follow.json` is the list of players and teams to follow. This is the only file you edit by hand.
 
@@ -58,6 +58,37 @@ Change these fields:
 
 Save with "Commit changes". The next scheduled update finds the player on the team's roster
 and fills in the schedule and stats. To remove a player, delete their block.
+
+## What starts the updates
+
+- **Cloudflare is the main timer** (`timer/index.js`). It tells GitHub to run "Update data" every 20
+  minutes from 4 PM to 1 AM Vancouver time, starting at 1 PM on weekends and during the World Juniors.
+  The rest of the day it's once an hour, with a break from 1 to 5 AM. In July and August it's once a day.
+- **GitHub's own schedule is the backup** (`.github/workflows/update.yml`). It often runs hours late.
+
+### Set up the Cloudflare timer (once)
+
+1. **Add the project to Cloudflare.** On dash.cloudflare.com, open **Workers & Pages**, click **Create
+   application**, then **GitHub** (it may say **Import a repository**), and pick `prospect-watch`. If it
+   isn't listed, follow the link there to give Cloudflare access to it. Leave every setting as it is and
+   click **Save and Deploy**. It gets no web address: that's normal for a timer.
+2. **Make a key on GitHub.** Open
+   [this page](https://github.com/settings/personal-access-tokens/new?name=Prospect+Watch+timer&description=Lets+the+Cloudflare+timer+start+Update+data&target_name=timtruong495&expires_in=280&actions=write):
+   the name, end date and permission are filled in. Under **Repository access**, choose **Only select
+   repositories** and pick `prospect-watch`. Check that **Permissions** shows Actions as read and write.
+   Click **Generate token** and copy the key: GitHub shows it only once.
+3. **Give the key to the timer.** Back on Cloudflare, open the `prospect-watch` project, then
+   **Settings > Variables and Secrets > Add**. Type: **Secret**. Name: `GITHUB_KEY`. Value: the key.
+   Click **Deploy**.
+4. **Stop needless rebuilds.** In **Settings > Build > Build watch paths**, replace the `*` under include
+   with `timer/*` and `wrangler.jsonc`. Otherwise Cloudflare rebuilds the timer after every score update.
+
+Never put the key in a file, a chat or an email. It only works for this project's updates.
+
+### Renew the key (once a year)
+
+The key ends after 280 days, so around the start of the next season. Then the timer stops and only the
+backup is left. Repeat step 2, then in step 3 edit `GITHUB_KEY` and paste the new key.
 
 ## Run an update right now
 
