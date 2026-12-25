@@ -1,6 +1,7 @@
 // The timer for Prospect Watch. It runs on Cloudflare, which wakes it at :05, :25 and :45 every hour
 // (see wrangler.jsonc). When an update is due, it tells GitHub to run "Update data".
-// To change how often the site updates, change isDue(). Setup: README.md, "What starts the updates".
+// To change how often the site updates, change isDue(): Cloudflare publishes this file again when it changes
+// on the main branch. Setup: README.md, "What starts the updates".
 
 const START_UPDATE =
   "https://api.github.com/repos/timtruong495/prospect-watch/actions/workflows/update.yml/dispatches";
