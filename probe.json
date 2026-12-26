@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-26T23:37:15Z",
+  "standingsDateTimeUtc": "2026-12-26T23:45:45Z",
   "standings": [
    {
     "conferenceAbbrev": "W",
@@ -1315,8 +1315,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "26",
-    "team_id": "0"
+    "league_id": "26"
    },
    "Statviewtype": [
     {
@@ -2155,7 +2154,7 @@
    {
     "ID": "168",
     "TeamName": "Finland",
-    "Wins": "0",
+    "Wins": "1",
     "OTLoses": "0",
     "Loses": "0",
     "TeamAbbrev": "FIN"
@@ -2204,28 +2203,34 @@
      },
      {
       "GameOverview": "{...}",
-      "GameSummary": [],
-      "GameDetail": "None",
-      "Period1Away": "None",
-      "Period2Away": "None",
-      "Period3Away": "None",
-      "Period4Away": "None",
-      "Period5Away": "None",
-      "Period1Home": "None",
-      "Period2Home": "None",
-      "Period3Home": "None",
-      "Period4Home": "None",
-      "Period5Home": "None"
+      "GameSummary": [
+       "{...}",
+       "{...}",
+       "{...}",
+       "... 7 items"
+      ],
+      "GameDetail": "{...}",
+      "Period1Away": "0",
+      "Period2Away": "0",
+      "Period3Away": "2",
+      "Period4Away": "0",
+      "Period5Away": "0",
+      "Period1Home": "2",
+      "Period2Home": "1",
+      "Period3Home": "2",
+      "Period4Home": "0",
+      "Period5Home": "0"
      },
      {
       "GameOverview": "{...}",
       "GameSummary": [
        "{...}",
        "{...}",
-       "... 2 items"
+       "{...}",
+       "... 4 items"
       ],
       "GameDetail": "{...}",
-      "Period1Away": "2",
+      "Period1Away": "3",
       "Period2Away": "0",
       "Period3Away": "0",
       "Period4Away": "0",
