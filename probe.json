@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-26T23:45:45Z",
+  "standingsDateTimeUtc": "2026-12-26T23:58:00Z",
   "standings": [
    {
     "conferenceAbbrev": "W",
@@ -1315,7 +1315,8 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "26"
+    "league_id": "26",
+    "team_id": "0"
    },
    "Statviewtype": [
     {
@@ -2227,7 +2228,7 @@
        "{...}",
        "{...}",
        "{...}",
-       "... 4 items"
+       "... 6 items"
       ],
       "GameDetail": "{...}",
       "Period1Away": "3",
@@ -2235,7 +2236,7 @@
       "Period3Away": "0",
       "Period4Away": "0",
       "Period5Away": "0",
-      "Period1Home": "0",
+      "Period1Home": "1",
       "Period2Home": "0",
       "Period3Home": "0",
       "Period4Home": "0",
