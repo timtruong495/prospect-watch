@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-27T20:57:30Z",
+  "standingsDateTimeUtc": "2026-12-27T21:06:15Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -841,8 +841,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4",
-    "team_id": "0"
+    "league_id": "4"
    },
    "Statviewtype": [
     {
@@ -872,7 +871,7 @@
      "row": "19",
      "points": "41",
      "bench_minutes": "6",
-     "penalty_minutes": "401",
+     "penalty_minutes": "403",
      "past_10_wins": "8",
      "past_10_losses": "2",
      "past_10_ties": "0",
@@ -881,8 +880,8 @@
      "past_10_ot_wins": "0",
      "past_10_shootout_wins": "1",
      "goals_for": "107",
-     "goals_against": "79",
-     "goals_diff": "28",
+     "goals_against": "80",
+     "goals_diff": "27",
      "power_play_goals": "25",
      "power_play_goals_against": "22",
      "shootout_goals": "3",
@@ -899,14 +898,14 @@
      "shootout_games_played": "2",
      "games_played": "30",
      "shootout_pct": "0.500",
-     "power_play_pct": "19.4",
+     "power_play_pct": "19.2",
      "shootout_pct_goals_for": "0.429",
      "shootout_pct_goals_against": "0.429",
-     "penalty_kill_pct": "80.5",
+     "penalty_kill_pct": "80.7",
      "pim_pg": "13.4",
-     "power_plays": "129",
+     "power_plays": "130",
      "win_percentage": "0.667",
-     "times_short_handed": "113",
+     "times_short_handed": "114",
      "divisname": "North Division",
      "games_remaining": "42",
      "conference_name": "Eastern Conference",
@@ -2253,17 +2252,18 @@
       "GameSummary": [
        "{...}",
        "{...}",
-       "... 2 items"
+       "{...}",
+       "... 5 items"
       ],
       "GameDetail": "{...}",
       "Period1Away": "0",
       "Period2Away": "0",
-      "Period3Away": "0",
+      "Period3Away": "1",
       "Period4Away": "0",
       "Period5Away": "0",
       "Period1Home": "1",
       "Period2Home": "1",
-      "Period3Home": "0",
+      "Period3Home": "2",
       "Period4Home": "0",
       "Period5Home": "0"
      },
