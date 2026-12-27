@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-27T05:32:45Z",
+  "standingsDateTimeUtc": "2026-12-27T05:46:00Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -503,7 +503,7 @@
     "date": "2026-12-26",
     "divisionAbbrev": "C",
     "divisionHomeSequence": "4",
-    "divisionL10Sequence": "7",
+    "divisionL10Sequence": "6",
     "divisionName": "Central",
     "divisionRoadSequence": "1",
     "divisionSequence": "1",
