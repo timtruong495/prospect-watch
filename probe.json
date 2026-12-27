@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-27T20:05:59Z",
+  "standingsDateTimeUtc": "2026-12-27T20:26:00Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -881,8 +881,8 @@
      "past_10_ot_wins": "0",
      "past_10_shootout_wins": "1",
      "goals_for": "107",
-     "goals_against": "77",
-     "goals_diff": "30",
+     "goals_against": "79",
+     "goals_diff": "28",
      "power_play_goals": "25",
      "power_play_goals_against": "22",
      "shootout_goals": "3",
@@ -1316,8 +1316,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "26",
-    "team_id": "0"
+    "league_id": "26"
    },
    "Statviewtype": [
     {
@@ -2251,18 +2250,22 @@
     "games": [
      {
       "GameOverview": "{...}",
-      "GameSummary": [],
-      "GameDetail": "None",
-      "Period1Away": "None",
-      "Period2Away": "None",
-      "Period3Away": "None",
-      "Period4Away": "None",
-      "Period5Away": "None",
-      "Period1Home": "None",
-      "Period2Home": "None",
-      "Period3Home": "None",
-      "Period4Home": "None",
-      "Period5Home": "None"
+      "GameSummary": [
+       "{...}",
+       "{...}",
+       "... 2 items"
+      ],
+      "GameDetail": "{...}",
+      "Period1Away": "0",
+      "Period2Away": "0",
+      "Period3Away": "0",
+      "Period4Away": "0",
+      "Period5Away": "0",
+      "Period1Home": "1",
+      "Period2Home": "1",
+      "Period3Home": "0",
+      "Period4Home": "0",
+      "Period5Home": "0"
      },
      {
       "GameOverview": "{...}",
