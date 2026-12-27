@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-27T04:26:00Z",
+  "standingsDateTimeUtc": "2026-12-27T04:45:45Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -2164,7 +2164,7 @@
     "TeamName": "Germany",
     "Wins": "0",
     "OTLoses": "0",
-    "Loses": "0",
+    "Loses": "1",
     "TeamAbbrev": "GER"
    },
    {
