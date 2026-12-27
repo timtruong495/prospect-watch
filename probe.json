@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-27T01:00:15Z",
+  "standingsDateTimeUtc": "2026-12-27T01:05:45Z",
   "standings": [
    {
     "conferenceAbbrev": "W",
@@ -2228,7 +2228,7 @@
        "{...}",
        "{...}",
        "{...}",
-       "... 11 items"
+       "... 12 items"
       ],
       "GameDetail": "{...}",
       "Period1Away": "3",
