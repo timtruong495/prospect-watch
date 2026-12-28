@@ -86,7 +86,8 @@ read the results and delete the probe when done. Test code offline against saved
 - "Prospect Watch WJC stat lines (Dec)" (Dec 26-31) and "(Jan)" (Jan 1-6), 4:47 AM: fill
   wjc_lines.json from data.json's wjc.missing list. Created by Claude; the owner attached the repository.
   Plain searches return last year's games, so their instructions name the 2027 tournament (cities, dates)
-  and use extended search (NOTES.md, 2026-12-28). Change the year, cities and dates before next December.
+  and use extended search (NOTES.md, 2026-12-28). For a later tournament they switch to the year and cities
+  in wjc.games, but update the year, cities and dates in their instructions before next December anyway.
 
 ## Ideas list
 - Draft details still missing for Cootes, Rogowski, Malhotra, Dervin and Medvedev (a "draft" block in

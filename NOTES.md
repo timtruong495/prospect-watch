@@ -222,5 +222,6 @@ HockeyTech: https://lscluster.hockeytech.com/feed/?feed=modulekit&fmt=json&lang=
   warn about last year's, use extended mode for every search, put the score and date in each query, check the
   source's score against data.json (score, city and "ot" from wjc.games by game number), take only goals and
   assists from an IIHF table without headings (points must equal their sum), accept "pm", "sog" and "pim"
-  when a source labels them, about 8 searches. The page already shows SOG, +/- and PIM for these lines.
+  when a source labels them, about 8 searches. The page already shows SOG, +/- and PIM for these lines. If
+  wjc.games has dates after January 2027, they use that tournament's year (its last game's) and its cities.
 - First test: the Dec 29 run (game 9, USA vs Slovakia: Rogowski and Bernat).
