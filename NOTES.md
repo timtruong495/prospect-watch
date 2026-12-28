@@ -205,8 +205,8 @@ HockeyTech: https://lscluster.hockeytech.com/feed/?feed=modulekit&fmt=json&lang=
 
 ## World Juniors stat-line searches (2026-12-28)
 - The Dec 28 run of "WJC stat lines (Dec)" confirmed none of the six missing lines: every search result was
-  about the 2026 tournament (St. Paul and Minneapolis, Dec 2025), which had the same dates and some of the same
-  matchups (Sweden vs Slovakia on Dec 26 both years). The six lines were filled from a chat instead (9c1bc19).
+  about the 2026 tournament (St. Paul and Minneapolis, Dec 2025), played on the same dates with many of the
+  same matchups. The six lines were filled from a chat instead (9c1bc19).
 - Checked from a chat: a standard-mode search ("2027 World Junior Championship Sweden Slovakia December 27 box
   score") returned only 2025-26 pages. An extended-mode search naming the 2027 tournament, both countries, the
   score and the date ("... Czechia Norway 8-3 December 26 Edmonton box score") returned this year's pages.
