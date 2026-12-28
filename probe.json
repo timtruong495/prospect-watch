@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-28T00:26:00Z",
+  "standingsDateTimeUtc": "2026-12-28T00:46:00Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -496,14 +496,14 @@
    {
     "conferenceAbbrev": "W",
     "conferenceHomeSequence": "6",
-    "conferenceL10Sequence": "11",
+    "conferenceL10Sequence": "10",
     "conferenceName": "Western",
     "conferenceRoadSequence": "2",
     "conferenceSequence": "2",
     "date": "2026-12-27",
     "divisionAbbrev": "C",
     "divisionHomeSequence": "4",
-    "divisionL10Sequence": "6",
+    "divisionL10Sequence": "5",
     "divisionName": "Central",
     "divisionRoadSequence": "1",
     "divisionSequence": "1",
@@ -537,7 +537,7 @@
     "l10Ties": "0",
     "l10Wins": "5",
     "leagueHomeSequence": "12",
-    "leagueL10Sequence": "19",
+    "leagueL10Sequence": "18",
     "leagueRoadSequence": "2",
     "leagueSequence": "3",
     "losses": "9",
@@ -1353,9 +1353,9 @@
      "past_10_shootout_losses": "0",
      "past_10_ot_wins": "2",
      "past_10_shootout_wins": "0",
-     "goals_for": "141",
-     "goals_against": "94",
-     "goals_diff": "47",
+     "goals_for": "143",
+     "goals_against": "95",
+     "goals_diff": "48",
      "power_play_goals": "29",
      "power_play_goals_against": "22",
      "shootout_goals": "1",
@@ -2172,7 +2172,7 @@
     "TeamName": "Slovakia",
     "Wins": "0",
     "OTLoses": "0",
-    "Loses": "0",
+    "Loses": "1",
     "TeamAbbrev": "SVK"
    },
    "... 10 items"
@@ -2269,18 +2269,23 @@
      },
      {
       "GameOverview": "{...}",
-      "GameSummary": [],
-      "GameDetail": "None",
-      "Period1Away": "None",
-      "Period2Away": "None",
-      "Period3Away": "None",
-      "Period4Away": "None",
-      "Period5Away": "None",
-      "Period1Home": "None",
-      "Period2Home": "None",
-      "Period3Home": "None",
-      "Period4Home": "None",
-      "Period5Home": "None"
+      "GameSummary": [
+       "{...}",
+       "{...}",
+       "{...}",
+       "... 7 items"
+      ],
+      "GameDetail": "{...}",
+      "Period1Away": "1",
+      "Period2Away": "1",
+      "Period3Away": "0",
+      "Period4Away": "0",
+      "Period5Away": "0",
+      "Period1Home": "2",
+      "Period2Home": "1",
+      "Period3Home": "2",
+      "Period4Home": "0",
+      "Period5Home": "0"
      },
      {
       "GameOverview": "{...}",
