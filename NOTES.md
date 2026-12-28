@@ -202,3 +202,25 @@ HockeyTech: https://lscluster.hockeytech.com/feed/?feed=modulekit&fmt=json&lang=
 - Goals-against average: goals against per 60 minutes, from the ice time in each game line.
 - Tested with Playwright at 340, 402 and 1200 px, light and dark, on six simulated days from Dec 24 to Jan 8
   (invented scores), plus the whole of update.py offline with stand-in feeds.
+
+## World Juniors stat-line searches (2026-12-28)
+- The Dec 28 run of "WJC stat lines (Dec)" confirmed none of the six missing lines: every search result was
+  about the 2026 tournament (St. Paul and Minneapolis, Dec 2025), which had the same dates and some of the same
+  matchups (Sweden vs Slovakia on Dec 26 both years). The six lines were filled from a chat instead (9c1bc19).
+- Checked from a chat: a standard-mode search ("2027 World Junior Championship Sweden Slovakia December 27 box
+  score") returned only 2025-26 pages. An extended-mode search naming the 2027 tournament, both countries, the
+  score and the date ("... Czechia Norway 8-3 December 26 Edmonton box score") returned this year's pages.
+- IIHF game pages this year: www.iihf.com/tournaments/2027/iihf-world-junior-championship-2027/games/<game
+  number>-<code>-<code>/box-score (game 1 is 1-cze-nor). WebFetch gets only an empty "Loading…" shell (the
+  table is drawn by JavaScript), but extended search results include the table text, without its column
+  headings: "Adam NOVOTNY | CZE | LW | 1 | 0 | 1 | 0 | 0 | 0 | -1 | 3 | ...". The first three numbers are
+  goals, assists and points (he had 1 G, 0 A); the rest weren't identified, so only goals and assists were
+  taken from it. update.py can't use these pages: iihf.com refuses automated requests (2026-11-13).
+- Other sources with this year's lines: canucksarmy.com (daily Canucks prospects recaps), chl.ca "2027 World
+  Juniors daily", nhl.com daily roundups, iihf.com news recaps.
+- Both stat-lines tasks' instructions now: name the 2027 tournament (Edmonton and Red Deer, Dec 26 to Jan 5) and
+  warn about last year's, use extended mode for every search, put the score and date in each query, check the
+  source's score against data.json (score, city and "ot" from wjc.games by game number), take only goals and
+  assists from an IIHF table without headings (points must equal their sum), accept "pm", "sog" and "pim"
+  when a source labels them, about 8 searches. The page already shows SOG, +/- and PIM for these lines.
+- First test: the Dec 29 run (game 9, USA vs Slovakia: Rogowski and Bernat).
