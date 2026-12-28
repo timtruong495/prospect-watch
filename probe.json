@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-28T15:06:00Z",
+  "standingsDateTimeUtc": "2026-12-28T16:01:15Z",
   "standings": [
    {
     "conferenceAbbrev": "W",
@@ -841,8 +841,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4",
-    "team_id": "0"
+    "league_id": "4"
    },
    "Statviewtype": [
     {
@@ -1316,8 +1315,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "26",
-    "team_id": "0"
+    "league_id": "26"
    },
    "Statviewtype": [
     {
@@ -1375,12 +1373,12 @@
      "shootout_games_played": "3",
      "games_played": "33",
      "shootout_pct": "0.333",
-     "power_play_pct": "29.3",
+     "power_play_pct": "29.0",
      "shootout_pct_goals_for": "0.100",
      "shootout_pct_goals_against": "0.250",
      "penalty_kill_pct": "83.8",
      "pim_pg": "11.4",
-     "power_plays": "99",
+     "power_plays": "100",
      "win_percentage": "0.727",
      "times_short_handed": "136",
      "divisname": "Central Division",
