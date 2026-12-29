@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-29T02:25:45Z",
+  "standingsDateTimeUtc": "2026-12-29T02:35:30Z",
   "standings": [
    {
     "conferenceAbbrev": "W",
@@ -895,7 +895,7 @@
      "percentage_full": "0.69355",
      "clinched_playoff_spot": "0",
      "clinched_group_title": "0",
-     "overall_rank": "3",
+     "overall_rank": "4",
      "shootout_games_played": "2",
      "games_played": "31",
      "shootout_pct": "0.500",
