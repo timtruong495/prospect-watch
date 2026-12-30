@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-30T02:10:45Z",
+  "standingsDateTimeUtc": "2026-12-30T02:26:00Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -841,8 +841,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4",
-    "team_id": "0"
+    "league_id": "4"
    },
    "Statviewtype": [
     {
@@ -1420,7 +1419,7 @@
      "row": "17",
      "points": "45",
      "bench_minutes": "0",
-     "penalty_minutes": "358",
+     "penalty_minutes": "362",
      "past_10_wins": "8",
      "past_10_losses": "1",
      "past_10_ties": "0",
@@ -1429,10 +1428,10 @@
      "past_10_ot_wins": "2",
      "past_10_shootout_wins": "1",
      "goals_for": "130",
-     "goals_against": "104",
-     "goals_diff": "26",
+     "goals_against": "105",
+     "goals_diff": "25",
      "power_play_goals": "31",
-     "power_play_goals_against": "23",
+     "power_play_goals_against": "24",
      "shootout_goals": "4",
      "shootout_goals_against": "4",
      "shootout_attempts": "10",
@@ -1448,14 +1447,14 @@
      "shootout_games_played": "3",
      "games_played": "33",
      "shootout_pct": "0.667",
-     "power_play_pct": "23.1",
+     "power_play_pct": "23.0",
      "shootout_pct_goals_for": "0.400",
      "shootout_pct_goals_against": "0.364",
-     "penalty_kill_pct": "78.9",
-     "pim_pg": "10.8",
-     "power_plays": "134",
+     "penalty_kill_pct": "78.4",
+     "pim_pg": "11.0",
+     "power_plays": "135",
      "win_percentage": "0.576",
-     "times_short_handed": "109",
+     "times_short_handed": "111",
      "divisname": "East Division",
      "games_remaining": "35",
      "conference_name": "Eastern Conference",
