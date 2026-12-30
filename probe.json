@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-30T12:06:00Z",
+  "standingsDateTimeUtc": "2026-12-30T12:12:30Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -1820,45 +1820,6 @@
    "10 Tue L 5 - 6 Harvard (nc) 7:00 ET Box Metrics"
   ],
   "parsed": 38
- },
- "chn.box": {
-  "url": "https://www.collegehockeynews.com/box/final/20261229/msu/lin/",
-  "skater_rows": 37,
-  "rows": [
-   [
-    "Anthony Romani",
-    "0",
-    "2",
-    "2",
-    "1",
-    "4",
-    "22:38",
-    "0",
-    "12-5"
-   ],
-   [
-    "Ryker Lee",
-    "1",
-    "0",
-    "1",
-    "1",
-    "5",
-    "21:24",
-    "0",
-    ""
-   ],
-   [
-    "Ethan Belchetz",
-    "0",
-    "1",
-    "1",
-    "0",
-    "3",
-    "19:43",
-    "2",
-    "2-1"
-   ]
-  ]
  },
  "ahl.gamelog": {
   "SiteKit": {
