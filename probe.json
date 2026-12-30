@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-30T01:25:45Z",
+  "standingsDateTimeUtc": "2026-12-30T01:31:30Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -841,8 +841,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4",
-    "team_id": "0"
+    "league_id": "4"
    },
    "Statviewtype": [
     {
@@ -899,12 +898,12 @@
      "shootout_games_played": "2",
      "games_played": "31",
      "shootout_pct": "0.500",
-     "power_play_pct": "20.0",
+     "power_play_pct": "19.9",
      "shootout_pct_goals_for": "0.429",
      "shootout_pct_goals_against": "0.429",
      "penalty_kill_pct": "80.2",
      "pim_pg": "13.3",
-     "power_plays": "135",
+     "power_plays": "136",
      "win_percentage": "0.677",
      "times_short_handed": "116",
      "divisname": "North Division",
