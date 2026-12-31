@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-31T14:06:00Z",
+  "standingsDateTimeUtc": "2026-12-31T14:52:30Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -841,7 +841,8 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4"
+    "league_id": "4",
+    "team_id": "0"
    },
    "Statviewtype": [
     {
@@ -1819,45 +1820,6 @@
    "10 Tue L 5 - 6 Harvard (nc) 7:00 ET Box Metrics"
   ],
   "parsed": 38
- },
- "chn.box": {
-  "url": "https://www.collegehockeynews.com/box/final/20261230/wmu/msu/",
-  "skater_rows": 35,
-  "rows": [
-   [
-    "Iiro Hakkarainen",
-    "0",
-    "2",
-    "2",
-    "0",
-    "3",
-    "20:21",
-    "0",
-    "7-7"
-   ],
-   [
-    "William Whitelaw",
-    "1",
-    "0",
-    "1",
-    "0",
-    "4",
-    "19:03",
-    "0",
-    "1-2"
-   ],
-   [
-    "Bobby Cowan",
-    "1",
-    "0",
-    "1",
-    "2",
-    "5",
-    "15:52",
-    "0",
-    "3-2"
-   ]
-  ]
  },
  "ahl.gamelog": {
   "SiteKit": {
