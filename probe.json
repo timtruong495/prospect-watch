@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2026-12-31T22:45:45Z",
+  "standingsDateTimeUtc": "2026-12-31T22:49:30Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -496,14 +496,14 @@
    {
     "conferenceAbbrev": "W",
     "conferenceHomeSequence": "3",
-    "conferenceL10Sequence": "10",
+    "conferenceL10Sequence": "11",
     "conferenceName": "Western",
     "conferenceRoadSequence": "2",
     "conferenceSequence": "2",
     "date": "2026-12-31",
     "divisionAbbrev": "C",
     "divisionHomeSequence": "2",
-    "divisionL10Sequence": "6",
+    "divisionL10Sequence": "7",
     "divisionName": "Central",
     "divisionRoadSequence": "1",
     "divisionSequence": "1",
@@ -537,7 +537,7 @@
     "l10Ties": "0",
     "l10Wins": "5",
     "leagueHomeSequence": "8",
-    "leagueL10Sequence": "19",
+    "leagueL10Sequence": "20",
     "leagueRoadSequence": "3",
     "leagueSequence": "3",
     "losses": "9",
