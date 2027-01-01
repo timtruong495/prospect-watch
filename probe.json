@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2027-01-01T15:18:00Z",
+  "standingsDateTimeUtc": "2027-01-01T15:59:00Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -1818,7 +1818,7 @@
    "07 Sat L 0 - 5 at Michigan State (nc) 4:30 ET Box Metrics",
    "10 Tue L 5 - 6 Harvard (nc) 7:00 ET Box Metrics"
   ],
-  "parsed": 38
+  "parsed": 37
  },
  "ahl.gamelog": {
   "SiteKit": {
