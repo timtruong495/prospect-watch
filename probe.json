@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2027-01-01T13:10:15Z",
+  "standingsDateTimeUtc": "2027-01-01T13:54:15Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
