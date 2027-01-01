@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2027-01-01T03:25:45Z",
+  "standingsDateTimeUtc": "2027-01-01T03:45:45Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -496,7 +496,7 @@
    {
     "conferenceAbbrev": "W",
     "conferenceHomeSequence": "4",
-    "conferenceL10Sequence": "10",
+    "conferenceL10Sequence": "11",
     "conferenceName": "Western",
     "conferenceRoadSequence": "2",
     "conferenceSequence": "2",
@@ -537,7 +537,7 @@
     "l10Ties": "0",
     "l10Wins": "5",
     "leagueHomeSequence": "9",
-    "leagueL10Sequence": "19",
+    "leagueL10Sequence": "20",
     "leagueRoadSequence": "3",
     "leagueSequence": "3",
     "losses": "9",
@@ -841,7 +841,8 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4"
+    "league_id": "4",
+    "team_id": "0"
    },
    "Statviewtype": [
     {
