@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2027-01-01T02:05:45Z",
+  "standingsDateTimeUtc": "2027-01-01T02:25:45Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -404,7 +404,7 @@
    },
    {
     "conferenceAbbrev": "W",
-    "conferenceHomeSequence": "4",
+    "conferenceHomeSequence": "5",
     "conferenceL10Sequence": "1",
     "conferenceName": "Western",
     "conferenceRoadSequence": "1",
@@ -445,7 +445,7 @@
     "l10RegulationWins": "5",
     "l10Ties": "0",
     "l10Wins": "8",
-    "leagueHomeSequence": "9",
+    "leagueHomeSequence": "10",
     "leagueL10Sequence": "3",
     "leagueRoadSequence": "1",
     "leagueSequence": "2",
@@ -495,15 +495,15 @@
    },
    {
     "conferenceAbbrev": "W",
-    "conferenceHomeSequence": "3",
-    "conferenceL10Sequence": "11",
+    "conferenceHomeSequence": "4",
+    "conferenceL10Sequence": "10",
     "conferenceName": "Western",
     "conferenceRoadSequence": "2",
     "conferenceSequence": "2",
     "date": "2026-12-31",
     "divisionAbbrev": "C",
-    "divisionHomeSequence": "2",
-    "divisionL10Sequence": "7",
+    "divisionHomeSequence": "3",
+    "divisionL10Sequence": "6",
     "divisionName": "Central",
     "divisionRoadSequence": "1",
     "divisionSequence": "1",
@@ -536,8 +536,8 @@
     "l10RegulationWins": "3",
     "l10Ties": "0",
     "l10Wins": "5",
-    "leagueHomeSequence": "8",
-    "leagueL10Sequence": "20",
+    "leagueHomeSequence": "9",
+    "leagueL10Sequence": "19",
     "leagueRoadSequence": "3",
     "leagueSequence": "3",
     "losses": "9",
@@ -841,8 +841,7 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4",
-    "team_id": "0"
+    "league_id": "4"
    },
    "Statviewtype": [
     {
