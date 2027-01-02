@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2027-01-02T01:45:45Z",
+  "standingsDateTimeUtc": "2027-01-02T02:05:45Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -508,12 +508,12 @@
     "divisionRoadSequence": "1",
     "divisionSequence": "1",
     "gameTypeId": "2",
-    "gamesPlayed": "41",
-    "goalDifferential": "28",
-    "goalDifferentialPctg": "0.682927",
-    "goalAgainst": "113",
-    "goalFor": "141",
-    "goalsForPctg": "3.439024",
+    "gamesPlayed": "42",
+    "goalDifferential": "31",
+    "goalDifferentialPctg": "0.738095",
+    "goalAgainst": "115",
+    "goalFor": "146",
+    "goalsForPctg": "3.47619",
     "homeGamesPlayed": "19",
     "homeGoalDifferential": "4",
     "homeGoalsAgainst": "58",
@@ -526,9 +526,9 @@
     "homeTies": "0",
     "homeWins": "11",
     "l10GamesPlayed": "10",
-    "l10GoalDifferential": "-9",
-    "l10GoalsAgainst": "37",
-    "l10GoalsFor": "28",
+    "l10GoalDifferential": "-7",
+    "l10GoalsAgainst": "38",
+    "l10GoalsFor": "31",
     "l10Losses": "4",
     "l10OtLosses": "1",
     "l10Points": "11",
@@ -545,28 +545,28 @@
     "placeName": {
      "default": "Minnesota"
     },
-    "pointPctg": "0.695122",
-    "points": "57",
-    "regulationPlusOtWinPctg": "0.609756",
-    "regulationPlusOtWins": "25",
-    "regulationWinPctg": "0.512195",
-    "regulationWins": "21",
-    "roadGamesPlayed": "22",
-    "roadGoalDifferential": "24",
-    "roadGoalsAgainst": "55",
-    "roadGoalsFor": "79",
+    "pointPctg": "0.702381",
+    "points": "59",
+    "regulationPlusOtWinPctg": "0.619048",
+    "regulationPlusOtWins": "26",
+    "regulationWinPctg": "0.52381",
+    "regulationWins": "22",
+    "roadGamesPlayed": "23",
+    "roadGoalDifferential": "27",
+    "roadGoalsAgainst": "57",
+    "roadGoalsFor": "84",
     "roadLosses": "5",
     "roadOtLosses": "3",
-    "roadPoints": "31",
-    "roadRegulationPlusOtWins": "14",
-    "roadRegulationWins": "12",
+    "roadPoints": "33",
+    "roadRegulationPlusOtWins": "15",
+    "roadRegulationWins": "13",
     "roadTies": "0",
-    "roadWins": "14",
+    "roadWins": "15",
     "seasonId": "20262027",
     "shootoutLosses": "2",
     "shootoutWins": "0",
     "streakCode": "W",
-    "streakCount": "1",
+    "streakCount": "2",
     "teamName": {
      "default": "Minnesota Wild",
      "fr": "Wild du Minnesota"
@@ -582,7 +582,7 @@
     "ties": "0",
     "waiversSequence": "30",
     "wildcardSequence": "0",
-    "winPctg": "0.609756"
+    "winPctg": "0.619048"
    },
    "... 32 items"
   ]
@@ -841,7 +841,8 @@
     "type": "standings",
     "stat": "conference",
     "lang_id": "1",
-    "league_id": "4"
+    "league_id": "4",
+    "team_id": "0"
    },
    "Statviewtype": [
     {
