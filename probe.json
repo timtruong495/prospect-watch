@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2027-01-02T08:21:45Z",
+  "standingsDateTimeUtc": "2027-01-02T09:31:30Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -1216,7 +1216,7 @@
      "htv_game_id": "",
      "client_code": "whl",
      "scheduled_time": "6:05 pm PCT",
-     "broadcasters": {},
+     "broadcasters": [],
      "mobile_calendar": "https://lscluster.hockeytech.com/components/calendar/ical_ad"
     },
     {
