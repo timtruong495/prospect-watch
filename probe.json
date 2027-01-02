@@ -308,7 +308,7 @@
  },
  "nhl.standings": {
   "wildCardIndicator": "True",
-  "standingsDateTimeUtc": "2027-01-02T12:05:45Z",
+  "standingsDateTimeUtc": "2027-01-02T12:35:15Z",
   "standings": [
    {
     "conferenceAbbrev": "E",
@@ -1820,45 +1820,6 @@
    "10 Tue L 5 - 6 Harvard (nc) 7:00 ET Box Metrics"
   ],
   "parsed": 37
- },
- "chn.box": {
-  "url": "https://www.collegehockeynews.com/box/final/20270101/den/bgs/",
-  "skater_rows": 38,
-  "rows": [
-   [
-    "Ryan Miller",
-    "1",
-    "0",
-    "1",
-    "0",
-    "1",
-    "18:31",
-    "0",
-    "0-1"
-   ],
-   [
-    "James Reeder",
-    "0",
-    "1",
-    "1",
-    "1",
-    "2",
-    "18:27",
-    "0",
-    ""
-   ],
-   [
-    "Kristian Epperson",
-    "0",
-    "1",
-    "1",
-    "0",
-    "6",
-    "15:48",
-    "0",
-    ""
-   ]
-  ]
  },
  "ahl.gamelog": {
   "SiteKit": {
